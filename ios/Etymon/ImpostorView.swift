@@ -245,13 +245,12 @@ struct ImpostorView: View {
             if streak > 1 {
                 Label("\(streak)-day streak", systemImage: "flame.fill").foregroundStyle(IconPalette.gold)
             }
-            ShareLink(item: Daily.shareText(day: record.day, lang: record.lang, results: record.results,
-                                            streak: streak)) {
-                Label("Share result", systemImage: "square.and.arrow.up")
-                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
-            }
-            .buttonStyle(.borderedProminent).tint(Game.impostor.color).foregroundStyle(IconPalette.navy)
-            .accessibilityIdentifier("dailyShare")
+            let card = DailyShareCard(day: record.day, lang: record.lang, results: record.results, streak: streak)
+            ShareCardButton(card: card, message: card.message, title: "Etymon Daily #\(record.day)",
+                            label: "Share result", identifier: "dailyShare")
+                .font(.headline).frame(maxWidth: .infinity)
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .tint(Game.impostor.color).foregroundStyle(IconPalette.navy)
             Text("A new puzzle tomorrow.").font(.footnote).foregroundStyle(.secondary)
         }
     }

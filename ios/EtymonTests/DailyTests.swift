@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Etymon
 
@@ -71,6 +72,37 @@ final class DailyTests: XCTestCase {
         XCTAssertEqual(lines[2], "🔥 3-day streak")
         XCTAssertEqual(lines[3], Daily.appStoreURL)
         XCTAssertFalse(Daily.shareText(day: 1, lang: "en", results: [true], streak: 1).contains("streak"))
+    }
+
+    // MARK: share cards
+
+    @MainActor
+    func testShareCardsRenderAtFeedSize() throws {
+        let root = Node(id: 1, lang: "ine-pro", language: "Proto-Indo-European", word: "*ph₂tḗr",
+                        gloss: "father", reconstructed: true, lat: nil, lon: nil)
+        let few = RootShareCard(words: [.init(text: "padre", language: "Italian"),
+                                        .init(text: "father", language: "English"),
+                                        .init(text: "Vater", language: "German")], root: root)
+        let many = RootShareCard(words: ["padre", "father", "Vater", "père", "pater", "fadar"].enumerated().map {
+            .init(text: $0.element, language: ["Italian", "English", "German", "French", "Latin", "Gothic"][$0.offset])
+        }, root: root)
+        let two = RootShareCard(words: [.init(text: "illustration", language: "English"),
+                                        .init(text: "lucido", language: "Italian")],
+                                root: Node(id: 2, lang: "la", language: "Latin", word: "lux", gloss: "light",
+                                           reconstructed: false, lat: nil, lon: nil))
+        let daily = DailyShareCard(day: 8, lang: "it", results: [true, true, false, true, true], streak: 3)
+        let cards: [(String, AnyView)] = [("root-3", AnyView(few)), ("root-6", AnyView(many)),
+                                          ("root-2", AnyView(two)), ("daily", AnyView(daily))]
+        for (name, card) in cards {
+            let renderer = ImageRenderer(content: card)
+            renderer.scale = 3
+            let image = try XCTUnwrap(renderer.uiImage, name)
+            XCTAssertEqual(image.size.width * image.scale, 1080)
+            XCTAssertEqual(image.size.height * image.scale, 1350)
+            if let folder = ProcessInfo.processInfo.environment["CARD_OUTPUT"] {
+                try image.pngData()?.write(to: URL(filePath: folder).appending(path: "\(name).png"))
+            }
+        }
     }
 
     // MARK: rating prompt

@@ -1,3 +1,4 @@
+import StoreKit
 import MapKit
 import SwiftData
 import SwiftUI
@@ -21,6 +22,7 @@ struct SaveSceneView: View {
     let draft: SceneDraft
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(SaveSettings.locationKey) private var rememberPlace = true
 
     @State private var object = ""
@@ -145,6 +147,7 @@ struct SaveSceneView: View {
                 }
             }
         }
+        ReviewPrompt.count(asking: requestReview)  // a scene worth keeping: a good moment
         dismiss()
     }
 

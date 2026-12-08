@@ -151,6 +151,45 @@ final class ChainUITests: XCTestCase {
         attach(app, "chain-six-board")
     }
 
+    /// The daily puzzle: five rounds, each answer with its family to share, then the result
+    /// to share. (Today's record and streak are read from blank launch arguments, so each
+    /// run starts the day afresh.)
+    func testDailyPuzzle() {
+        let app = XCUIApplication()
+        let server = ProcessInfo.processInfo.environment["ETYMON_API"] ?? "http://localhost:8000"
+        app.launchArguments = ["-api", server, "-memoryStore", "-gameLanguage", "en",
+                               "-dailyRecord", "", "-dailyDaysFinished", ""]
+        app.launch()
+
+        XCTAssertTrue(app.buttons["homeGames"].waitForExistence(timeout: 5))
+        app.buttons["homeGames"].tap()
+        let daily = app.buttons["game-daily"]
+        XCTAssertTrue(daily.waitForExistence(timeout: 5))
+        attach(app, "games-with-daily")
+        daily.tap()
+        for round in 1...5 {
+            let word = app.buttons["impostorWord\(round % 4)"]
+            XCTAssertTrue(word.waitForExistence(timeout: 60), "round \(round)")
+            word.tap()
+            let next = app.buttons["impostorNext"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5))
+            if round == 1 {
+                XCTAssertTrue(app.buttons["shareCard"].waitForExistence(timeout: 5), "the family, to share")
+                attach(app, "daily-answer")
+            }
+            expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: next)
+            waitForExpectations(timeout: 60)
+            next.tap()
+        }
+        XCTAssertTrue(app.staticTexts["dailyScore"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["dailyShare"].exists)
+        attach(app, "daily-result")
+        app.buttons["dailyShare"].tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10)
+                      || app.collectionViews.firstMatch.waitForExistence(timeout: 5), "the share sheet")
+        attach(app, "daily-share-sheet")
+    }
+
     /// Each of the other games makes a puzzle and takes an answer.
     func testOtherGames() {
         let app = XCUIApplication()

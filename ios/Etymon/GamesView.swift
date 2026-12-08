@@ -16,7 +16,10 @@ struct GamesView: View {
                 VStack(spacing: 12) {
                     GameLanguagePicker(language: $language)
                         .padding(.bottom, 6)
-                    ForEach(Game.allCases) { game in
+                    NavigationLink(value: Game.daily) { DailyCard(language: language) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("game-daily")
+                    ForEach(Game.allCases.filter { $0 != .daily }) { game in
                         NavigationLink(value: game) { GameCard(game: game) }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("game-\(game.rawValue)")
@@ -36,6 +39,7 @@ struct GamesView: View {
             .navigationDestination(for: Game.self) { game in
                 Group {
                     switch game {
+                    case .daily: ImpostorView(daily: true)
                     case .chain: RootChainView()
                     case .impostor: ImpostorView()
                     case .hunt: HuntView()
@@ -53,11 +57,12 @@ struct GamesView: View {
 }
 
 enum Game: String, CaseIterable, Identifiable, Hashable {
-    case chain, impostor, hunt, birthplace, scavenger
+    case daily, chain, impostor, hunt, birthplace, scavenger
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .daily: "Daily Impostor"
         case .chain: "Root Chain"
         case .impostor: "Impostor"
         case .hunt: "Cousin Hunt"
@@ -68,6 +73,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
 
     var symbol: String {
         switch self {
+        case .daily: "calendar"
         case .chain: "link"
         case .impostor: "theatermasks"
         case .hunt: "timer"
@@ -78,6 +84,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
 
     var blurb: String {
         switch self {
+        case .daily: "Five rounds of Impostor, the same for everyone today. Keep your streak going."
         case .chain: "Take turns linking words through shared ancestors. Against Etymon or a friend."
         case .impostor: "Four words, three of one family. Spot the one that only looks the part."
         case .hunt: "An ancient root, sixty seconds: name as many of its living descendants as you can."
@@ -89,6 +96,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
     var players: String {
         switch self {
         case .chain: "1–6 players"
+        case .daily: "1 player"
         case .impostor, .birthplace, .scavenger: "1–6 players"
         case .hunt: "1–6 players"
         }
@@ -96,6 +104,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
 
     var color: Color {
         switch self {
+        case .daily: IconPalette.gold
         case .chain: IconPalette.blue
         case .impostor: IconPalette.coral
         case .hunt: IconPalette.mint
@@ -177,6 +186,60 @@ private struct GameCard: View {
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(game.color.opacity(0.35)))
         .contentShape(RoundedRectangle(cornerRadius: 18))
+    }
+}
+
+/// Today's puzzle, first in the list: its number, and the result once played.
+private struct DailyCard: View {
+    let language: String  // the games' language, read so the card follows it
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var today = Daily.number()
+    @State private var appearances = 0  // read again on coming back from the puzzle
+
+    var body: some View {
+        let _ = appearances
+        let store = DailyStore()
+        let record = store.record(day: today, lang: Daily.language)
+        let streak = store.streak(today: today)
+        HStack(spacing: 14) {
+            ZStack {
+                Circle().fill(IconPalette.gold.opacity(0.25))
+                Text("#\(today)").font(.system(.headline, design: .serif).monospacedDigit())
+                    .foregroundStyle(IconPalette.gold).minimumScaleFactor(0.5).padding(4)
+            }
+            .frame(width: 50, height: 50)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Today's puzzle").font(.headline).foregroundStyle(.white)
+                Text(status(record)).font(.caption).foregroundStyle(.white.opacity(0.75))
+                if streak > 0 {
+                    Label("\(streak)-day streak", systemImage: "flame.fill")
+                        .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.gold)
+                }
+            }
+            Spacer(minLength: 0)
+            Text(record.finished ? "Result" : record.results.isEmpty ? "Play" : "Go on")
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 14).padding(.vertical, 7)
+                .background(IconPalette.gold, in: Capsule())
+                .foregroundStyle(IconPalette.navy)
+        }
+        .padding(14)
+        .background(LinearGradient(colors: [IconPalette.gold.opacity(0.22), IconPalette.gold.opacity(0.06)],
+                                   startPoint: .leading, endPoint: .trailing),
+                    in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(IconPalette.gold.opacity(0.6)))
+        .contentShape(RoundedRectangle(cornerRadius: 18))
+        .onChange(of: scenePhase) { if scenePhase == .active { today = Daily.number() } }
+        .onAppear { appearances += 1; today = Daily.number() }
+    }
+
+    private func status(_ record: DailyRecord) -> String {
+        if record.finished {
+            return "\(record.results.map { $0 ? "🟩" : "🟥" }.joined())  \(record.score)/\(Daily.rounds) · new one tomorrow"
+        }
+        let left = Daily.rounds - record.results.count
+        return record.results.isEmpty ? "Five rounds of Impostor in \(GameLanguage.name(Daily.language)), the same for everyone"
+            : "\(left) round\(left == 1 ? "" : "s") to go"
     }
 }
 

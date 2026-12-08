@@ -83,7 +83,7 @@ struct HomeView: View {
             }
             HStack(spacing: 10) {
                 ModeTile(symbol: "gamecontroller", title: "Games",
-                         hint: "Root Chain, Impostor, Cousin Hunt, Birthplace, Scavenger: play with the roots.",
+                         hint: "Today's puzzle, Root Chain, Impostor, Cousin Hunt, Birthplace, Scavenger: play with the roots.",
                          color: IconPalette.blue, wide: true) { showGames = true }
                     .accessibilityIdentifier("homeGames")
                     .modifier(Arrive(shown: appeared, index: modes.count))

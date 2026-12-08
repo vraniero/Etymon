@@ -145,10 +145,13 @@ def disguise(db, lang, cousins, trees, rng):
         for size in (4, 3):
             if len(word) <= size:
                 continue
+            # shuffled by the game's own random numbers, not SQLite's: a seeded puzzle
+            # (the daily one) comes out the same every time
+            mix = rng.randrange(2_147_483_000) | 1
             rows = db.execute(
                 "SELECT id, word, zipf FROM term WHERE lang=? AND word LIKE ? AND has_entry=1 "
-                "AND id != ? ORDER BY random() LIMIT 40",
-                (lang, word[:size] + "%", c)).fetchall()
+                "AND id != ? ORDER BY (id * ?) % 2147483647 LIMIT 40",
+                (lang, word[:size] + "%", c, mix)).fetchall()
             for t, w, z in rows:
                 if (frequency(db, t, lang, z or 0) >= 2.5 and plain(w) and t not in cousins
                         and unrelated(t, w)):

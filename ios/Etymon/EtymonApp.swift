@@ -31,6 +31,8 @@ struct EtymonApp: App {
 struct RootView: View {
     @State private var mode: ContentView.Source? = ContentView.launchSource
     private let hasHome = ContentView.launchSource == nil
+    @Environment(\.scenePhase) private var scenePhase
+    private var underTest: Bool { ProcessInfo.processInfo.arguments.contains("-memoryStore") }
 
     var body: some View {
         ZStack {
@@ -52,6 +54,28 @@ struct RootView: View {
                 await LanguagePacks.shared.start()
             }
         }
+        // the widget's roots of the day, once the dictionary is in (after the first
+        // lookups have had the dictionary to themselves), and on coming back each day
+        .task(id: dictionaryReady) {
+            guard dictionaryReady, !underTest else { return }
+            try? await Task.sleep(for: .seconds(15))
+            await RootOfTheDayUpdater.update()
+        }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active, dictionaryReady, !underTest {
+                Task { await RootOfTheDayUpdater.update() }
+            }
+        }
+        // the widget: its words on the Type screen, when on the home screen (a scene in
+        // progress is left as it is)
+        .onOpenURL { url in
+            guard mode == nil, DeepLink.accept(url) else { return }
+            go(.type)
+        }
+    }
+
+    private var dictionaryReady: Bool {
+        LanguagePacks.isEnabled ? LanguagePacks.shared.ready : APIClient.isLocal
     }
 
     private func go(_ mode: ContentView.Source?) {

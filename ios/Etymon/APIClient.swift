@@ -114,12 +114,13 @@ struct APIClient {
         try await get("chain/start", ["lang": lang])
     }
 
-    func impostor(lang: String?) async throws -> ImpostorPuzzle {
-        try await get("games/impostor", ["lang": lang, "seed": Self.fresh])
+    /// `seed`: the same puzzle each time (the daily one); nil for a new one.
+    func impostor(lang: String?, seed: UInt64? = nil) async throws -> ImpostorPuzzle {
+        try await get("games/impostor", ["lang": lang, "seed": seed.map(String.init) ?? Self.fresh])
     }
 
-    func gameRoot(lang: String?) async throws -> GameRoot {
-        try await get("games/root", ["lang": lang, "seed": Self.fresh])
+    func gameRoot(lang: String?, seed: UInt64? = nil) async throws -> GameRoot {
+        try await get("games/root", ["lang": lang, "seed": seed.map(String.init) ?? Self.fresh])
     }
 
     func birthplace(lang: String?) async throws -> BirthplacePuzzle {

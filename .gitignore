@@ -13,3 +13,4 @@ ios/Etymon/Info.plist
 *.log
 ios/build-device-test/
 ios/build-sim-release/
+ios/build-sim/

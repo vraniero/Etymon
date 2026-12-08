@@ -10,8 +10,8 @@ settings:
     DEVELOPMENT_TEAM: 9P2NQ693B3
     CODE_SIGN_STYLE: Automatic
     # the app and its extension carry the same version (the App Store requires it)
-    MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "6"
 targets:
   Etymon:
     type: application
@@ -19,6 +19,7 @@ targets:
     sources: [Etymon]
     dependencies:
       - target: EtymonPacks
+      - target: EtymonWidget
     entitlements:
       path: Etymon/Etymon.entitlements
       properties:
@@ -47,6 +48,10 @@ targets:
         BAAppGroupID: group.com.ranierovirgilio.etymon
         BAHasManagedAssetPacks: true
         BAUsesAppleHosting: true
+        # the widget opens its words in Type: etymon://type?text=…
+        CFBundleURLTypes:
+          - CFBundleURLName: com.ranierovirgilio.etymon
+            CFBundleURLSchemes: [etymon]
         UILaunchScreen:
           UIColorName: LaunchBackground
           UIImageName: LaunchLogo
@@ -68,8 +73,34 @@ targets:
     info:
       path: EtymonPacks/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         EXAppExtensionAttributes:
           EXExtensionPointIdentifier: com.apple.background-asset-downloader-extension
+  # Root of the day, on the Home Screen and Lock Screen (the app works the days out)
+  EtymonWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - EtymonWidget
+      - Etymon/RootOfTheDay.swift
+    entitlements:
+      path: EtymonWidget/EtymonWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.ranierovirgilio.etymon]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ranierovirgilio.etymon.widget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Etymon
+        SKIP_INSTALL: YES
+    info:
+      path: EtymonWidget/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
   EtymonTests:
     type: bundle.unit-test
     platform: iOS

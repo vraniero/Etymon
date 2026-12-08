@@ -712,8 +712,10 @@ actor LocalBackend {
                            + "AND t.zipf BETWEEN ? AND ? AND EXISTS (SELECT 1 FROM edge e WHERE e.src=t.id)",
                            [lang, low, high]) { ($0.int(0), $0.text(1)) }
         }
-        common[lang] = rows
-        return rows
+        // in a fixed order, so that a seed shuffles them the same way on every phone
+        let sorted = rows.sorted { $0.0 < $1.0 }
+        common[lang] = sorted
+        return sorted
     }
 
     private var estimated: [String: [Int: Double]] = [:]
@@ -841,9 +843,12 @@ actor LocalBackend {
         for c in cousins.shuffled(using: &rng) {
             guard let word = wordOf(c) else { continue }
             for size in [4, 3] where word.count > size {
+                // shuffled by the game's own random numbers, not SQLite's: a seeded puzzle
+                // (the daily one) comes out the same every time
+                let mix = Int(truncatingIfNeeded: rng.next() % 2_147_483_000) | 1
                 let rows = db.rows("SELECT id, word, zipf FROM term WHERE lang=? AND word LIKE ? AND has_entry=1 "
-                                   + "AND id != ? ORDER BY random() LIMIT 40",
-                                   [lang, String(word.prefix(size)) + "%", c]) {
+                                   + "AND id != ? ORDER BY (id * ?) % 2147483647 LIMIT 40",
+                                   [lang, String(word.prefix(size)) + "%", c, mix]) {
                     ($0.int(0), $0.text(1), $0.optionalDouble(2) ?? 0)
                 }
                 for (t, w, z) in rows where frequency(t, lang, z) >= 2.5 && Self.plain(w)

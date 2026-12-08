@@ -75,6 +75,11 @@ struct ConnectionDetail: View {
                 }
             }
         }
+        .toolbar {
+            if let card = RootShareCard(connection: connection, response: response) {
+                ToolbarItem(placement: .topBarTrailing) { ShareCardButton(card: card) }
+            }
+        }
     }
 }
 

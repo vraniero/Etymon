@@ -58,6 +58,11 @@ struct TypeScreen: View {
         .onAppear {
             // `-demo` or `-text` launch argument: connect straight away (screenshots, UI checks)
             if LaunchOptions.isDemo || LaunchOptions.typedText != nil { connect() }
+            // the widget's words (etymon://type?text=…)
+            if let linked = DeepLink.takeTyped() {
+                text = linked
+                connect()
+            }
         }
     }
 

@@ -220,7 +220,8 @@ def common_words(db, lang):
                 f"SELECT t.id, t.word FROM term t WHERE t.id IN ({','.join('?' * len(ids))}) "
                 f"AND t.has_entry=1 AND EXISTS (SELECT 1 FROM edge e WHERE e.src=t.id)", ids) \
                 if ids else []
-        _common[lang] = tuple(rows)
+        # in a fixed order, so that a seed shuffles them the same way every time
+        _common[lang] = tuple(sorted(rows))
     return _common[lang]
 
 

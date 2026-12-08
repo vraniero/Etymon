@@ -4,6 +4,7 @@ import SwiftUI
 /// see how the family goes back to its ancestor and where the impostor really comes from.
 /// Solo or up to six on one phone: each picks in secret on the same puzzle, then all
 /// answers are shown. Points for each right answer, more on a streak.
+/// `daily`: the daily puzzle (Daily): solo, five seeded rounds, played once a day.
 struct ImpostorView: View {
     static let soloRounds = 10
     static let groupRounds = 5
@@ -20,16 +21,26 @@ struct ImpostorView: View {
     @State private var round = 1
     @State private var scores: [Int] = []
     @State private var streaks: [Int] = []
+    @State private var right = 0  // the first player's right answers
     private let api = APIClient.fromSettings()
 
-    private var rounds: Int { count == 1 ? Self.soloRounds : Self.groupRounds }
+    var daily = false
+    @State private var record = DailyRecord(day: 0, lang: "en")
+    private let store = DailyStore()
+
+    private var rounds: Int { daily ? Daily.rounds : count == 1 ? Self.soloRounds : Self.groupRounds }
+    /// Worth a rating: a good daily, half right alone, or any game played together.
+    private var wentWell: Bool {
+        phase == .done && (daily ? record.score >= 3 : count > 1 || right * 2 >= rounds)
+    }
     private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1 ? "You" : "Player 1") }
 
     var body: some View {
         VStack(spacing: 0) {
             if phase != .setup { header }
             switch phase {
-            case .setup: setup
+            case .setup:
+                if daily { GameLoading(error: error) { startDaily() } } else { setup }
             case .handOff(let p):
                 HandOff(name: players[p], color: PlayerColors.color(p)) { phase = .pick(p) }
             case .pick(let p): puzzleView(picking: p)
@@ -38,13 +49,18 @@ struct ImpostorView: View {
             }
         }
         .animation(.spring(duration: 0.35), value: phase)
+        .task { if daily, phase == .setup { startDaily() } }
+        .reviewMoment(wentWell)
     }
 
     private var header: some View {
         HStack {
+            if daily { ScorePill(label: "Daily", value: "#\(record.day)", color: IconPalette.gold) }
             ScorePill(label: "Round", value: "\(min(round, rounds))/\(rounds)", color: .white)
             Spacer()
-            if count == 1 {
+            if daily {
+                ScorePill(label: "Right", value: "\(record.score)", color: Game.impostor.color)
+            } else if count == 1 {
                 if streaks.first ?? 0 > 1 { ScorePill(label: "Streak", value: "\(streaks[0])", color: IconPalette.gold) }
                 ScorePill(label: "Score", value: "\(scores.first ?? 0)", color: Game.impostor.color)
             } else {
@@ -108,6 +124,7 @@ struct ImpostorView: View {
 
             if p == nil {
                 reveal(z).transition(.opacity.combined(with: .move(edge: .bottom)))
+                if let card = familyCard(z) { ShareCardButton(card: card, label: "Share this family") }
                 Button(round >= rounds ? "See scores" : "Next") { advance() }
                     .buttonStyle(.borderedProminent).tint(Game.impostor.color)
                     .disabled(round < rounds && next == nil && error == nil)
@@ -175,8 +192,17 @@ struct ImpostorView: View {
         .background(.black.opacity(0.25), in: RoundedRectangle(cornerRadius: 14))
     }
 
+    /// The three cousins and their root, as a picture to share.
+    private func familyCard(_ z: ImpostorPuzzle) -> RootShareCard? {
+        guard let root = z.node(z.root) else { return nil }
+        let family = z.words.enumerated().filter { $0.offset != z.impostor }
+            .map { RootShareCard.Word(text: $0.element.text, language: $0.element.language) }
+        return RootShareCard(words: family, root: root)
+    }
+
     private var finished: some View {
         ScrollView {
+            if daily { dailyResult.padding() } else {
             VStack(spacing: 14) {
                 if count == 1 {
                     Text("\(scores.first ?? 0)").font(.system(size: 64, weight: .bold, design: .serif))
@@ -192,11 +218,79 @@ struct ImpostorView: View {
                 }
             }
             .padding()
+            }
         }
+    }
+
+    /// The day's result: the squares, the streak, and the result to share.
+    private var dailyResult: some View {
+        let streak = store.streak(today: record.day)
+        return VStack(spacing: 16) {
+            Text("Daily #\(record.day) · \(GameLanguage.name(record.lang))")
+                .font(.subheadline).foregroundStyle(.secondary)
+            Text("\(record.score)/\(Daily.rounds)").font(.system(size: 64, weight: .bold, design: .serif))
+                .foregroundStyle(Game.impostor.color)
+                .accessibilityIdentifier("dailyScore")
+            HStack(spacing: 8) {
+                ForEach(Array(record.results.enumerated()), id: \.offset) { _, ok in
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(ok ? IconPalette.mint : IconPalette.coral)
+                        .frame(width: 34, height: 34)
+                        .overlay(Image(systemName: ok ? "checkmark" : "xmark").font(.headline)
+                            .foregroundStyle(IconPalette.navy))
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(record.score) of \(Daily.rounds) right")
+            if streak > 1 {
+                Label("\(streak)-day streak", systemImage: "flame.fill").foregroundStyle(IconPalette.gold)
+            }
+            ShareLink(item: Daily.shareText(day: record.day, lang: record.lang, results: record.results,
+                                            streak: streak)) {
+                Label("Share result", systemImage: "square.and.arrow.up")
+                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent).tint(Game.impostor.color).foregroundStyle(IconPalette.navy)
+            .accessibilityIdentifier("dailyShare")
+            Text("A new puzzle tomorrow.").font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    /// Today's puzzle, from where it was left (or its result, if already played).
+    private func startDaily() {
+        count = 1
+        let today = Daily.number()
+        record = store.record(day: today, lang: Daily.language)
+        scores = [record.score]
+        streaks = [0]
+        right = record.score
+        if record.finished {
+            round = rounds
+            phase = .done
+            return
+        }
+        round = record.results.count + 1
+        puzzle = nil
+        next = nil
+        newRound()
+        Task { await load() }
+    }
+
+    /// The daily round's puzzle: its seed, or the next attempt's if that seed has none.
+    private func dailyPuzzle(round: Int) async throws -> ImpostorPuzzle {
+        var failure: Error?
+        for attempt in 0..<4 {
+            do {
+                return try await api.impostor(lang: record.lang, seed: Daily.seed(
+                    day: record.day, lang: record.lang, round: round, attempt: attempt))
+            } catch { failure = error }
+        }
+        throw failure!
     }
 
     private func start() {
         round = 1
+        right = 0
         scores = Array(repeating: 0, count: count)
         streaks = Array(repeating: 0, count: count)
         puzzle = nil
@@ -218,6 +312,11 @@ struct ImpostorView: View {
         }
         // everyone has picked: score, show
         guard let z = puzzle else { return }
+        if picks[0] == z.impostor { right += 1 }
+        if daily {
+            record.results.append(picks[0] == z.impostor)
+            store.save(record)
+        }
         for q in 0..<count {
             if picks[q] == z.impostor {
                 streaks[q] += 1
@@ -227,7 +326,13 @@ struct ImpostorView: View {
             }
         }
         phase = .reveal
-        if round < rounds { Task { next = try? await api.impostor(lang: GameLanguage.current) } }
+        if round < rounds {
+            let upcoming = round + 1
+            Task {
+                next = daily ? try? await dailyPuzzle(round: upcoming)
+                    : try? await api.impostor(lang: GameLanguage.current)
+            }
+        }
     }
 
     private func advance() {
@@ -249,7 +354,7 @@ struct ImpostorView: View {
     private func load() async {
         error = nil
         do {
-            puzzle = try await api.impostor(lang: GameLanguage.current)
+            puzzle = daily ? try await dailyPuzzle(round: round) : try await api.impostor(lang: GameLanguage.current)
         } catch {
             self.error = "Couldn't make a puzzle: \(error.localizedDescription)"
         }

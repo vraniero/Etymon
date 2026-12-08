@@ -30,12 +30,25 @@ struct HelpView: View {
                                 + "voice is a speaker with its own colour; every word said appears in a "
                                 + "3D space with its tree of ancestors above it. When two words meet in a "
                                 + "shared root, or mean the same, they connect — with a chime (the "
-                                + "speaker button turns sound off). Several languages can mix. Needs the "
-                                + "Mac backend's listening models (see README).")
+                                + "speaker button turns sound off). Several languages can mix.")
                     HelpRow(symbol: "keyboard", title: "Type",
                             text: "Type or paste words (or tap an example) and press Connect. Each "
                                 + "connection is told as a short story — tap one for every step — "
                                 + "and Tree or Map shows the whole network. Edit changes the words.")
+                }
+
+                Section("Games and every day") {
+                    HelpRow(symbol: "calendar", title: "Today's puzzle",
+                            text: "In Games: five rounds of Impostor, the same for everyone playing in "
+                                + "that language today. Play it once a day to keep your streak, then "
+                                + "share your result.")
+                    HelpRow(symbol: "square.and.arrow.up", title: "Share",
+                            text: "Tap a connection, or finish an Impostor round, and Share makes a "
+                                + "picture of the words and the root they come from.")
+                    HelpRow(symbol: "rectangle.on.rectangle", title: "Root of the day",
+                            text: "Add the Etymon widget to your Home Screen or Lock Screen: an ancient "
+                                + "word and the everyday words that come from it, new every day. Tap it "
+                                + "to see them connect.")
                 }
 
                 Section("Reading the network") {

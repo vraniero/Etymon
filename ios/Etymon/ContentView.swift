@@ -91,6 +91,9 @@ struct ContentView: View {
                     TalkView(session: talk, saving: saving, onSave: save, onStartOver: startOver)
                 }
             }
+            .background { NightSky(glow: UnitPoint(x: 0.5, y: 0.3)) }
+            .environment(\.colorScheme, .dark)
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .navigationTitle("Etymon")
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: searchDepth) { model.refresh() }
@@ -406,8 +409,16 @@ private struct PhotoInput: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Color.black
             if let image {
+                // the picture again, blurred, behind the letterbox
+                // (in an overlay of a flexible clear view, so it never sizes the layout)
+                Color.clear
+                    .overlay {
+                        Image(uiImage: image).resizable().scaledToFill()
+                            .blur(radius: 40).opacity(0.45)
+                    }
+                    .clipped()
+                    .accessibilityHidden(true)
                 // centred, aspect-fit: OverlayView maps the word boxes the same way
                 Image(uiImage: image).resizable().scaledToFit()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -416,14 +427,19 @@ private struct PhotoInput: View {
                     OverlayView(response: response.showing(layers), model: model, fill: false,
                                 onSelect: onSelect)
                 }
+                PhotosPicker(selection: $item, matching: .images) {
+                    Label("Another photo", systemImage: "photo.on.rectangle")
+                }
+                .buttonStyle(GlowButtonStyle(color: IconPalette.sky))
+                .padding(14)
+            } else {
+                welcome
             }
-            PhotosPicker(selection: $item, matching: .images) {
-                Label(image == nil ? "Choose a photo" : "Another photo", systemImage: "photo")
+            if reading {
+                ProgressView().controlSize(.large).tint(.white)
+                    .padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+                    .frame(maxHeight: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .frame(maxHeight: .infinity, alignment: image == nil ? .center : .bottom)
-            .padding(12)
-            if reading { ProgressView().tint(.white).frame(maxHeight: .infinity) }
         }
         .clipped()
         .onChange(of: item) { _, newItem in
@@ -442,6 +458,47 @@ private struct PhotoInput: View {
         }
     }
 
+    /// No photo yet: what happens to one, drawn, and the ways to start.
+    private var welcome: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                PhotoIllustration()
+                    .frame(height: 250)
+                    .padding(.top, 12)
+                VStack(spacing: 8) {
+                    Text("Find the roots in a picture")
+                        .font(.system(size: 26, weight: .semibold, design: .serif))
+                        .foregroundStyle(.white)
+                        .shadow(color: IconPalette.gold.opacity(0.35), radius: 12)
+                    Text("A sign, a menu, a page of a book: Etymon reads the words and draws where they meet, right on the photo.")
+                        .font(.subheadline).foregroundStyle(.white.opacity(0.7))
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.horizontal, 24)
+                VStack(spacing: 12) {
+                    PhotosPicker(selection: $item, matching: .images) {
+                        Label("Choose a photo", systemImage: "photo.on.rectangle.angled")
+                            .frame(minWidth: 220)
+                    }
+                    .buttonStyle(GlowButtonStyle(color: IconPalette.sky))
+                    .accessibilityIdentifier("choosePhoto")
+                    if let sample = UIImage(named: "SampleSign") {
+                        Button {
+                            Task { await read(sample) }
+                        } label: {
+                            Label("Try a sign from Milan", systemImage: "sparkles")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .buttonStyle(.bordered).tint(IconPalette.sky)
+                        .accessibilityIdentifier("samplePhoto")
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, 24)
+        }
+    }
+
     private func read(_ ui: UIImage) async {
         guard let cg = ui.cgImage else { return }
         reading = true
@@ -454,6 +511,73 @@ private struct PhotoInput: View {
         model.reset()
         model.see(recognition, imageSize: ui.size, full: true, still: true,
                   picture: .image(cg, orientation))
+    }
+}
+
+/// A photo of a sign, tilted on the night sky, with the words it holds glowing and their
+/// branches running down to the root they share.
+private struct PhotoIllustration: View {
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width, h = geo.size.height
+            let card = CGSize(width: min(w * 0.62, 250), height: 150)
+            let center = CGPoint(x: w / 2, y: 82)
+            let root = CGPoint(x: w / 2, y: h - 46)
+            let words: [(String, CGPoint, Color)] = [
+                ("FARMACIA", CGPoint(x: center.x - card.width * 0.04, y: center.y - 30), IconPalette.sky),
+                ("Pharmacy", CGPoint(x: center.x + card.width * 0.08, y: center.y + 32), IconPalette.mint),
+            ]
+            ZStack {
+                Canvas { context, _ in
+                    for (_, p, color) in words {
+                        var path = Path()
+                        let start = CGPoint(x: p.x, y: p.y + 10)
+                        path.move(to: start)
+                        path.addCurve(to: root, control1: CGPoint(x: start.x, y: start.y + 70),
+                                      control2: CGPoint(x: root.x, y: root.y - 50))
+                        let shading = GraphicsContext.Shading.linearGradient(
+                            Gradient(colors: [color, IconPalette.gold]), startPoint: start, endPoint: root)
+                        context.drawLayer { glow in
+                            glow.addFilter(.blur(radius: 4))
+                            glow.stroke(path, with: shading, lineWidth: 4)
+                        }
+                        context.stroke(path, with: shading, style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                    }
+                }
+                // the photo
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(LinearGradient(colors: [Color(red: 0.26, green: 0.55, blue: 0.36),
+                                                  Color(red: 0.18, green: 0.42, blue: 0.27)],
+                                         startPoint: .top, endPoint: .bottom))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.9), lineWidth: 5))
+                    .frame(width: card.width, height: card.height)
+                    .shadow(color: .black.opacity(0.4), radius: 14, y: 6)
+                    .rotationEffect(.degrees(-4))
+                    .position(center)
+                ForEach(words, id: \.0) { text, p, color in
+                    Text(text)
+                        .font(.system(size: text == "FARMACIA" ? 22 : 15, weight: .bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .overlay(RoundedRectangle(cornerRadius: 5).stroke(color, lineWidth: 1.5))
+                        .shadow(color: color.opacity(0.9), radius: 6)
+                        .rotationEffect(.degrees(-4))
+                        .position(p)
+                }
+                VStack(spacing: 0) {
+                    Text("pharmacia")
+                        .font(.system(size: 20, weight: .semibold, design: .serif)).italic()
+                        .foregroundStyle(CardStyle.foil)
+                        .shadow(color: IconPalette.gold.opacity(0.7), radius: 8)
+                    Text("Medieval Latin").font(.caption2).foregroundStyle(.white.opacity(0.6))
+                }
+                .position(x: root.x, y: root.y + 24)
+                Circle().fill(IconPalette.gold).frame(width: 9, height: 9)
+                    .shadow(color: IconPalette.gold, radius: 8)
+                    .position(root)
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 

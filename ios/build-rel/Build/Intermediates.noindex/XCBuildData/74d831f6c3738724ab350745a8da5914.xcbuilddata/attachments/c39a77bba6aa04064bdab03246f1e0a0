@@ -1,0 +1,21 @@
+{
+  "" : {
+    "const-values" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary.swiftconstvalues",
+    "dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary.d",
+    "diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary.dia",
+    "emit-module-dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary-emit-module.dia",
+    "pch" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget-primary.swiftdeps"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/RootOfTheDay.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/RootOfTheDay.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/RootOfTheDay.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/RootOfTheDay.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/EtymonWidget/EtymonWidget.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonWidget.build/Objects-normal/x86_64/EtymonWidget.o"
+  }
+}

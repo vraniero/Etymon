@@ -1,0 +1,6 @@
+Target dependency graph (3 targets)
+Target 'Etymon' in project 'Etymon'
+➜ Explicit dependency on target 'EtymonPacks' in project 'Etymon'
+➜ Explicit dependency on target 'EtymonWidget' in project 'Etymon'
+Target 'EtymonWidget' in project 'Etymon' (no dependencies)
+Target 'EtymonPacks' in project 'Etymon' (no dependencies)

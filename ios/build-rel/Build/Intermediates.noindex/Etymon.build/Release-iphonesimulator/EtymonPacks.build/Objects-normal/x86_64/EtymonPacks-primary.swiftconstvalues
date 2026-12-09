@@ -1,0 +1,55 @@
+[
+  {
+    "typeName": "EtymonPacks.Downloader",
+    "mangledTypeName": "11EtymonPacks10DownloaderV",
+    "kind": "struct",
+    "file": "/Users/ranierovirgilio/Developer/Etymon/ios/EtymonPacks/Downloader.swift",
+    "line": 8,
+    "conformances": [
+      "StoreKit.StoreDownloaderExtension",
+      "BackgroundAssets.ManagedDownloaderExtension",
+      "BackgroundAssets.BADownloaderExtension",
+      "ExtensionFoundation.AppExtension",
+      "Swift.Sendable",
+      "Swift.BitwiseCopyable"
+    ],
+    "allConformances": [
+      {
+        "protocolName": "StoreKit.StoreDownloaderExtension",
+        "conformanceDefiningModule": "EtymonPacks"
+      },
+      {
+        "protocolName": "BackgroundAssets.ManagedDownloaderExtension",
+        "conformanceDefiningModule": "EtymonPacks"
+      },
+      {
+        "protocolName": "BackgroundAssets.BADownloaderExtension",
+        "conformanceDefiningModule": "EtymonPacks"
+      },
+      {
+        "protocolName": "ExtensionFoundation.AppExtension",
+        "conformanceDefiningModule": "EtymonPacks"
+      },
+      {
+        "protocolName": "Swift.Sendable",
+        "conformanceDefiningModule": "EtymonPacks"
+      },
+      {
+        "protocolName": "Swift.BitwiseCopyable",
+        "conformanceDefiningModule": "EtymonPacks"
+      }
+    ],
+    "associatedTypeAliases": [
+      {
+        "typeAliasName": "Configuration",
+        "substitutedTypeName": "some BackgroundAssets.ManagedDownloaderExtensionConfiguration",
+        "substitutedMangledTypeName": "16BackgroundAssets26ManagedDownloaderExtensionPAAE13configurationQrvpQOy11EtymonPacks0D0V_Qo_",
+        "opaqueTypeProtocolRequirements": [
+          "BackgroundAssets.ManagedDownloaderExtensionConfiguration"
+        ],
+        "opaqueTypeSameTypeRequirements": []
+      }
+    ],
+    "properties": []
+  }
+]

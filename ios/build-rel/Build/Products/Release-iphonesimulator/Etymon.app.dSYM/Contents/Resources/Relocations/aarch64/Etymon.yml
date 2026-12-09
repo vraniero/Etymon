@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Products/Release-iphonesimulator/Etymon.app/Etymon'
+relocations:     []
+...

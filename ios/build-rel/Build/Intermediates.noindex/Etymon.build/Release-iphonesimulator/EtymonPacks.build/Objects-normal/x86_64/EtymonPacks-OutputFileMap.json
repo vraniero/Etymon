@@ -1,0 +1,16 @@
+{
+  "" : {
+    "const-values" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary.swiftconstvalues",
+    "dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary.d",
+    "diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary.dia",
+    "emit-module-dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary-emit-module.dia",
+    "pch" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/EtymonPacks-primary.swiftdeps"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/EtymonPacks/Downloader.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/Downloader.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/Downloader.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/EtymonPacks.build/Objects-normal/x86_64/Downloader.o"
+  }
+}

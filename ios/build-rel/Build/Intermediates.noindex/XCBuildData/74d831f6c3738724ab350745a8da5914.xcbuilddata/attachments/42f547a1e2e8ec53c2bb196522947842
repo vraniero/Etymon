@@ -1,0 +1,261 @@
+{
+  "" : {
+    "const-values" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.swiftconstvalues",
+    "dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.d",
+    "diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.dia",
+    "emit-module-dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary-emit-module.dia",
+    "pch" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.swiftdeps"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/APIClient.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/APIClient.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/APIClient.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/APIClient.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ARInput.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ARInput.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ARInput.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ARInput.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ARNetwork.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ARNetwork.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ARNetwork.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ARNetwork.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/BirthplaceView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/BirthplaceView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/BirthplaceView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/BirthplaceView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/CameraScanner.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/CameraScanner.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/CameraScanner.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/CameraScanner.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ChainGame.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ChainGame.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ChainGame.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ChainGame.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/Chimes.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Chimes.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Chimes.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Chimes.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ContentView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ConversationStream.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ConversationStream.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ConversationStream.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ConversationStream.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/Daily.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Daily.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Daily.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Daily.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/DetailViews.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/DetailViews.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/DetailViews.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/DetailViews.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/EtymonApp.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/EtymonApp.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/EtymonApp.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/EtymonApp.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ExploreGraph.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ExploreGraph.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ExploreGraph.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ExploreGraph.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ExploreView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ExploreView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ExploreView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ExploreView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/GamesView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GamesView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GamesView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GamesView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/GeoMapView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GeoMapView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GeoMapView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GeoMapView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/GraphLayout.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GraphLayout.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GraphLayout.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GraphLayout.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/GraphStore.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GraphStore.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GraphStore.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GraphStore.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/HelpView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HelpView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HelpView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HelpView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/HomeView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HomeView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HomeView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HomeView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/HuntView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HuntView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HuntView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/HuntView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ImpostorView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ImpostorView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ImpostorView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ImpostorView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/LanguagePacks.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LanguagePacks.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LanguagePacks.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LanguagePacks.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/LanguagesView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LanguagesView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LanguagesView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LanguagesView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/LibraryViews.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LibraryViews.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LibraryViews.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LibraryViews.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/LocalBackend.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LocalBackend.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LocalBackend.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/LocalBackend.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/MapJourney.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/MapJourney.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/MapJourney.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/MapJourney.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/Models.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Models.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Models.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Models.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/NetworkView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/NetworkView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/NetworkView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/NetworkView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/OfflineCache.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OfflineCache.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OfflineCache.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OfflineCache.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/OnDeviceSpeech.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OnDeviceSpeech.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OnDeviceSpeech.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OnDeviceSpeech.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/OverlayView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OverlayView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OverlayView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/OverlayView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ReviewPrompt.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ReviewPrompt.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ReviewPrompt.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ReviewPrompt.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/RootChainView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootChainView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootChainView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootChainView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/RootOfTheDay.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootOfTheDay.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootOfTheDay.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootOfTheDay.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/RootOfTheDayUpdater.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootOfTheDayUpdater.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootOfTheDayUpdater.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/RootOfTheDayUpdater.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/SavedScene.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SavedScene.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SavedScene.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SavedScene.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ScavengerView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ScavengerView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ScavengerView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ScavengerView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/SceneContext.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneContext.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneContext.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneContext.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/SceneLabel.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneLabel.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneLabel.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneLabel.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/SceneModel.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneModel.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneModel.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/SceneModel.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ScenePicture.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ScenePicture.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ScenePicture.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ScenePicture.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/ShareCard.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ShareCard.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ShareCard.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/ShareCard.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/TalkSession.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkSession.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkSession.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkSession.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/TalkStatus.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkStatus.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkStatus.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkStatus.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/TalkView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TalkView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/TypeView.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TypeView.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TypeView.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/TypeView.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/VoicePrint.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/VoicePrint.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/VoicePrint.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/VoicePrint.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/WordExtractor.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/WordExtractor.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/WordExtractor.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/WordExtractor.o"
+  },
+  "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

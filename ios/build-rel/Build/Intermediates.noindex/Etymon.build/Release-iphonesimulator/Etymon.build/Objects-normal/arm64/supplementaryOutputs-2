@@ -1,0 +1,12 @@
+{
+  "/Users/ranierovirgilio/Developer/Etymon/ios/Etymon/APIClient.swift" : {
+    "abi-baseline-json" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon.abi.json",
+    "const-values" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.swiftconstvalues",
+    "dependencies" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.d",
+    "diagnostics" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-primary.dia",
+    "objc-header" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon-Swift.h",
+    "swiftdoc" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon.swiftdoc",
+    "swiftmodule" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon.swiftmodule",
+    "swiftsourceinfo" : "/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Intermediates.noindex/Etymon.build/Release-iphonesimulator/Etymon.build/Objects-normal/arm64/Etymon.swiftsourceinfo"
+  }
+}

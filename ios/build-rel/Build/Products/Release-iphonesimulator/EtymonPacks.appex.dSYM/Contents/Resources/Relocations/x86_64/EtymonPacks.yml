@@ -1,0 +1,5 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     '/Users/ranierovirgilio/Developer/Etymon/ios/build-rel/Build/Products/Release-iphonesimulator/EtymonPacks.appex/EtymonPacks'
+relocations:     []
+...

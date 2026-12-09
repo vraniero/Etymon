@@ -78,21 +78,23 @@ struct TypeScreen: View {
                     .scrollDismissesKeyboard(.interactively)
                 if text.isEmpty {
                     Text("Type or paste some words — English, Italian, Spanish, French or German")
-                        .font(.title3).foregroundStyle(.tertiary)
+                        .font(.title3).foregroundStyle(.white.opacity(0.35))
                         .padding(.horizontal, 5).padding(.vertical, 8)
                         .allowsHitTesting(false)
                 }
             }
-            .padding(6)
+            .padding(8)
             .frame(height: 120)
-            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+            .nightCard(IconPalette.mint, tint: 0.06)
+            .shadow(color: IconPalette.mint.opacity(focused ? 0.35 : 0), radius: 12)
+            .animation(.easeOut(duration: 0.2), value: focused)
             HStack {
                 if !model.words.isEmpty {
                     Button("Cancel") { focused = false; expanded = false }
                 }
                 Spacer()
                 Button("Connect", systemImage: "point.3.connected.trianglepath.dotted", action: connect)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(GlowButtonStyle(color: IconPalette.mint))
                     .disabled(WordExtractor.words(in: text).isEmpty)
             }
         }
@@ -113,7 +115,8 @@ struct TypeScreen: View {
                         }
                         .font(.subheadline)
                         .padding(.horizontal, 10).padding(.vertical, 5)
-                        .background(Capsule().fill(Color.accentColor.opacity(0.12)))
+                        .background(Capsule().fill(IconPalette.mint.opacity(0.14)))
+                        .overlay(Capsule().stroke(IconPalette.mint.opacity(0.35), lineWidth: 0.8))
                     }
                 }
             }
@@ -142,29 +145,55 @@ struct TypeScreen: View {
         if !model.words.isEmpty { expanded = false }
     }
 
-    /// Nothing typed yet: what this is, and a few sets to try.
+    /// Nothing typed yet: what this is, and a few sets to try, as cards.
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Words from different languages often share an ancestor. Type a few and "
-                 + "see where they meet.")
-                .font(.subheadline).foregroundStyle(.secondary)
-            Text("Try").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            FlowLayout(spacing: 8) {
-                ForEach(TypeExamples.all, id: \.title) { example in
-                    Button {
-                        text = example.text
-                        connect()
-                    } label: {
-                        Label(example.title, systemImage: example.symbol)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Where do your words meet?")
+                        .font(.system(size: 26, weight: .semibold, design: .serif))
+                        .foregroundStyle(.white)
+                        .shadow(color: IconPalette.gold.opacity(0.35), radius: 12)
+                    Text("Words from different languages often share an ancestor. Type a few and "
+                         + "see where they meet, or start with one of these.")
+                        .font(.subheadline).foregroundStyle(.white.opacity(0.7))
+                }
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
+                          spacing: 12) {
+                    ForEach(TypeExamples.all, id: \.title) { example in
+                        Button {
+                            text = example.text
+                            connect()
+                        } label: {
+                            exampleCard(example)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("example-\(example.title)")
                     }
-                    .buttonStyle(.bordered)
-                    .accessibilityIdentifier("example-\(example.title)")
                 }
             }
-            Spacer()
+            .padding(.horizontal).padding(.top, 10).padding(.bottom, 24)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private func exampleCard(_ example: TypeExamples.Example) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Image(systemName: example.symbol)
+                .font(.title3).foregroundStyle(example.color)
+                .frame(width: 42, height: 42)
+                .background(Circle().fill(example.color.opacity(0.16)))
+                .overlay(Circle().stroke(example.color.opacity(0.6), lineWidth: 1))
+                .shadow(color: example.color.opacity(0.5), radius: 8)
+            Text(example.title).font(.headline).foregroundStyle(.white)
+            Text(example.preview)
+                .font(.system(.subheadline, design: .serif)).foregroundStyle(.white.opacity(0.65))
+                .lineLimit(2, reservesSpace: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal).padding(.top, 8)
+        .padding(14)
+        .nightCard(example.color, tint: 0.12)
+        .contentShape(RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: results
@@ -193,6 +222,7 @@ struct TypeScreen: View {
                 .accessibilityIdentifier("saveScene")
             Button("Explore", systemImage: "cube.transparent", action: onExplore)
                 .buttonStyle(.borderedProminent).controlSize(.small)
+                .tint(IconPalette.mint).foregroundStyle(IconPalette.navy)
                 .disabled(model.response?.words.isEmpty ?? true)
                 .accessibilityIdentifier("explore")
         }
@@ -279,17 +309,24 @@ enum TypeExamples {
         let title: String
         let symbol: String
         let text: String
+        var color = IconPalette.sky
+
+        /// The first few words, for the card: "padre · father · Vater · père".
+        var preview: String {
+            text.split(whereSeparator: { $0.isWhitespace || $0 == "," })
+                .prefix(4).joined(separator: " · ")
+        }
     }
 
     static let all = [
         Example(title: "A sign in Milan", symbol: "signpost.right",
-                text: "Farmacia aperta tutta la notte\npharmacy open all night"),
+                text: "Farmacia aperta tutta la notte\npharmacy open all night", color: IconPalette.sky),
         Example(title: "Family", symbol: "figure.2.and.child.holdinghands",
-                text: "padre father Vater père paternal"),
+                text: "padre father Vater père paternal", color: IconPalette.mint),
         Example(title: "Night", symbol: "moon.stars",
-                text: "notte nuit Nacht noche night nocturnal"),
+                text: "notte nuit Nacht noche night nocturnal", color: IconPalette.violet),
         Example(title: "Heart", symbol: "heart",
-                text: "cuore heart Herz cœur cardiac"),
+                text: "cuore heart Herz cœur cardiac", color: IconPalette.coral),
     ]
 
     /// What `-demo` connects (screenshots, UI checks).
@@ -368,7 +405,7 @@ struct StoryList: View {
         return Button { onSelect(.term(group.meet)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Shared root", systemImage: "tree")
-                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.gold.opacity(0.9))
                 Text("\(Self.list(subject.map { word($0) })) \(together) from \(meet?.language ?? "") \(ancestor(meet))")
                     .font(.body)
                 if let gloss = meet?.gloss, !gloss.isEmpty {
@@ -381,9 +418,9 @@ struct StoryList: View {
                 HStack(spacing: 6) {
                     if let shared {
                         Text("= \(shared)")
-                            .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                            .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.navy)
                             .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Capsule().fill(Color.green))
+                            .background(Capsule().fill(IconPalette.mint))
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
@@ -391,9 +428,8 @@ struct StoryList: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
-            .background(Color(red: 1.0, green: 0.92, blue: 0.62).opacity(0.35),
-                        in: RoundedRectangle(cornerRadius: 14))
-            .contentShape(RoundedRectangle(cornerRadius: 14))
+            .nightCard(IconPalette.gold, tint: 0.13)
+            .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("storyCard")
@@ -402,12 +438,12 @@ struct StoryList: View {
     private func meaningCard(_ group: MeaningGroup) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Same meaning", systemImage: "equal.circle")
-                .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.mint)
             Text("\(Self.list(group.words.map { word($0) })) \(group.words.count == 2 ? "both" : "all") mean “\(group.meaning)”, from different origins")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Color.green.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+        .nightCard(IconPalette.mint, tint: 0.1)
         .accessibilityIdentifier("meaningCard")
     }
 
@@ -425,7 +461,7 @@ struct StoryList: View {
         return Button { onSelect(.term(group.lemma)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Same word", systemImage: "equal.square")
-                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.lavender)
                 HStack(alignment: .firstTextBaseline) {
                     sentence.font(.body)
                     Spacer(minLength: 4)
@@ -436,8 +472,8 @@ struct StoryList: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
-            .background(Color.gray.opacity(0.14), in: RoundedRectangle(cornerRadius: 14))
-            .contentShape(RoundedRectangle(cornerRadius: 14))
+            .nightCard(IconPalette.lavender, tint: 0.08)
+            .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("formCard")
@@ -461,7 +497,7 @@ struct StoryList: View {
     }
 
     private func ancestor(_ node: Node?) -> Text {
-        Text(node?.word ?? "?").bold().italic()
+        Text(node?.word ?? "?").bold().italic().foregroundStyle(IconPalette.gold)
     }
 
     /// The meaning the words of a root group also share, if any (notte = night).

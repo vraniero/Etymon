@@ -39,7 +39,7 @@ PLAY WITH WORDS
 • Birthplace: where was this word born?
 
 20 LANGUAGES
-English, Italian, Spanish, French, German, Russian, Ukrainian, Belarusian, Bulgarian, Macedonian, Serbo-Croatian, Polish, Czech, Slovak, Slovene, Romanian, Hungarian, Estonian, Lithuanian and Latvian, and every ancestor behind them: Latin, Ancient Greek, Proto-Germanic, Proto-Slavic, Proto-Indo-European and hundreds more. Each language downloads when you first need it.
+English, Italian, Spanish, French, German, Russian, Ukrainian, Belarusian, Bulgarian, Macedonian, Serbo-Croatian, Polish, Czech, Slovak, Slovene, Romanian, Hungarian, Estonian, Lithuanian, Latvian and Greek, and every ancestor behind them: Latin, Ancient Greek, Proto-Germanic, Proto-Slavic, Proto-Indo-European and hundreds more. Each language downloads when you first need it.
 
 EVERYTHING ON YOUR IPHONE
 The dictionary, the camera reading and the speech recognition all run on your iPhone. No account, no ads, no tracking, and it works offline.
@@ -76,7 +76,7 @@ Recorded on an iPhone with the latest iOS, starting from launch: https://vranier
 The app has no accounts or login, no user-generated content shared with others, and no paid content or in-app purchases.
 
 2. PURPOSE AND AUDIENCE
-Etymon shows how the words around you are related through their history: which words share an ancestor (Italian "notte", English "night" and "nocturnal" all go back to one Proto-Indo-European word) and which mean the same thing in different languages. An etymological dictionary answers one word at a time; Etymon connects the words of a real sign, a typed sentence or a conversation, across 20 languages, and draws the family tree they share. It is for curious readers, language learners, travellers, students and teachers: it makes vocabulary memorable by showing where words come from.
+Etymon shows how the words around you are related through their history: which words share an ancestor (Italian "notte", English "night" and "nocturnal" all go back to one Proto-Indo-European word) and which mean the same thing in different languages. An etymological dictionary answers one word at a time; Etymon connects the words of a real sign, a typed sentence or a conversation, across 21 languages, and draws the family tree they share. It is for curious readers, language learners, travellers, students and teachers: it makes vocabulary memorable by showing where words come from.
 
 3. HOW TO USE IT (no login, no setup)
 On first launch the app sets up its dictionary from its Apple-hosted asset pack (a few seconds). Then, from the home screen:
@@ -97,7 +97,7 @@ None of our own: there is no server, account, analytics, advertising, payment or
 The dictionary is built from public data: Wiktionary (via Wiktextract), wordfreq word frequencies and Glottolog language locations.
 
 5. REGIONS
-The app works the same in every region: the same features and the same dictionary of 20 languages everywhere. The interface is in English, Italian, Spanish, French and German; the word meanings come from English Wiktionary and are in English.
+The app works the same in every region: the same features and the same dictionary of 21 languages everywhere. The interface is in English, Italian, Spanish, French and German; the word meanings come from English Wiktionary and are in English.
 
 6. THIRD-PARTY MATERIAL
 The etymologies, meanings and word forms come from Wiktionary, licensed CC BY-SA 4.0, which allows redistribution, including commercial, with attribution and under the same license. Etymon credits Wiktionary and Wiktextract in the app (Help > Credits) and on its support page, and its dictionary is shared under CC BY-SA 4.0 as well. Word frequencies: wordfreq (CC BY-SA 4.0). Language locations: Glottolog (CC BY 4.0). All credited in the app. No other protected material, and the app does not operate in a regulated industry.

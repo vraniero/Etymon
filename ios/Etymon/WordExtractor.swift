@@ -24,7 +24,7 @@ enum WordExtractor {
     static let languages = ["it", "en", "es", "fr", "de",
                             "ru", "uk", "be", "bg", "mk",
                             "sh", "pl", "cs", "sk", "sl",
-                            "ro", "hu", "et", "lt", "lv"]
+                            "ro", "hu", "et", "lt", "lv", "el"]
     /// System codes for the same languages where they differ (NaturalLanguage, Vision).
     static let systemCodes: [String: [String]] = ["sh": ["hr", "sr", "bs"]]
     static let minLength = 3
@@ -64,6 +64,9 @@ enum WordExtractor {
         // ro
         "și", "sau", "pentru", "este", "sunt", "cel", "cea", "cele", "într", "unei", "unui",
         "lui", "prin", "spre", "fost", "fie",
+        // el
+        "και", "του", "της", "των", "τον", "την", "στο", "στη", "στην", "στον", "στα", "που",
+        "από", "για", "δεν", "είναι", "ένα", "μια", "ενός", "μιας", "αλλά", "όπως", "θα",
         // lt, lv, et
         "kad", "yra", "arba", "kaip", "nuo", "iki", "prie", "jis", "jie", "tai", "kuris",
         "kuri", "arī", "pēc", "nav", "tas", "kur", "või", "aga", "nii", "kes", "ning",

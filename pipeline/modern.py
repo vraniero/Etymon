@@ -12,6 +12,8 @@ MODERN = (
     "sh", "pl", "cs", "sk", "sl",
     # the rest of Central and Eastern Europe: Romance, Uralic, Baltic
     "ro", "hu", "et", "lt", "lv",
+    # Greek: its words climb into Ancient Greek, already a source of the others
+    "el",
 )
 
 

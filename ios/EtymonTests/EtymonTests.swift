@@ -19,6 +19,12 @@ final class WordExtractorTests: XCTestCase {
         XCTAssertEqual(WordExtractor.dominantLanguage(of: "Аптека відчинена цілодобово"), "uk")
         XCTAssertEqual(WordExtractor.dominantLanguage(of: "Apteka jest czynna całą dobę"), "pl")
         XCTAssertEqual(WordExtractor.dominantLanguage(of: "Ljekarna je otvorena cijelu noć"), "sh")
+        XCTAssertEqual(WordExtractor.dominantLanguage(of: "Φαρμακείο ανοιχτό όλη τη νύχτα"), "el")
+    }
+
+    func testSplitsGreek() {
+        XCTAssertEqual(WordExtractor.words(in: "Το φαρμακείο είναι ανοιχτό και τη νύχτα"),
+                       ["φαρμακείο", "ανοιχτό", "νύχτα"])
     }
 
     func testSplitsCyrillic() {

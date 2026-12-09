@@ -95,7 +95,7 @@ actor LocalBackend {
                                "semantic_loan", "component"]
     /// The present-day languages, in pipeline/modern.py's order (ties go to the first).
     static let modern = ["en", "it", "es", "fr", "de", "ru", "uk", "be", "bg", "mk",
-                         "sh", "pl", "cs", "sk", "sl", "ro", "hu", "et", "lt", "lv"]
+                         "sh", "pl", "cs", "sk", "sl", "ro", "hu", "et", "lt", "lv", "el"]
     static let modernSet = Set(modern)
 
     struct Reach {

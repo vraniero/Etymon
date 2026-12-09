@@ -66,6 +66,8 @@ python3 -m venv .venv
     Polish Czech Slovak Slovene Romanian Hungarian Estonian Lithuanian Latvian \
     "Old East Slavic" "Old Ruthenian" "Old Polish" "Old Czech" "Old Slovak" \
     "Proto-Uralic" "Proto-Finnic" "Proto-Turkic"
+# Greek (its Medieval and Koine stages are Ancient Greek's, already fetched)
+.venv/bin/python fetch.py Greek
 .venv/bin/python build_graph.py
 .venv/bin/python build_meanings.py
 .venv/bin/python geo.py        # where each language was spoken, for the map view

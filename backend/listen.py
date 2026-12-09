@@ -44,7 +44,7 @@ WHISPER_MODEL = "mlx-community/whisper-large-v3-turbo"
 SPEAKER_MODEL = "speechbrain/spkrec-ecapa-voxceleb"
 # The backend's languages, by the codes Whisper uses (Serbo-Croatian is hr, sr or bs).
 LANGUAGES = {"it", "en", "es", "fr", "de", "ru", "uk", "be", "bg", "mk", "hr", "sr", "bs",
-             "pl", "cs", "sk", "sl", "ro", "hu", "et", "lt", "lv"}
+             "pl", "cs", "sk", "sl", "ro", "hu", "et", "lt", "lv", "el"}
 WIKTIONARY = {"hr": "sh", "sr": "sh", "bs": "sh"}
 
 log = logging.getLogger("etymon")

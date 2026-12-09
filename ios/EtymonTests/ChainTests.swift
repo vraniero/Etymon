@@ -93,7 +93,7 @@ final class GameLanguageTests: XCTestCase {
     func testNames() {
         XCTAssertEqual(GameLanguage.name("uk"), TalkCaption.name("uk"))
         XCTAssertEqual(GameLanguage.name(nil), "Any language")
-        XCTAssertEqual(GameLanguage.all.count, 20)
+        XCTAssertEqual(GameLanguage.all.count, 21)
         for code in ["ru", "uk", "be", "bg", "mk", "sh"] { XCTAssertTrue(GameLanguage.all.contains(code)) }
     }
 }

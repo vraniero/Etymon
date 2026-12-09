@@ -294,8 +294,9 @@ struct HelpView: View {
                          same-meaning links, and shows the scene's detected language. \
                          Supported: English, Italian, Spanish, French, German; Russian, Ukrainian, \
                          Belarusian, Bulgarian, Macedonian, Serbo-Croatian; Polish, Czech, \
-                         Slovak, Slovene; Romanian, Hungarian, Estonian, Lithuanian, Latvian. \
-                         The camera reads the scripts and accents your iOS version supports.
+                         Slovak, Slovene; Romanian, Hungarian, Estonian, Lithuanian, Latvian; Greek. \
+                         The camera reads the scripts and accents your iOS version supports \
+                         (not yet Greek: type Greek words instead).
                          """)
                         .font(.footnote).foregroundStyle(.secondary)
                 }

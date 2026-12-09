@@ -7,7 +7,8 @@ struct EtymonApp: App {
 
     init() {
         // before the saved-scenes store is opened: its file tells an update from a fresh install
-        WhatsNew.pendingAtLaunch = WhatsNew.shouldShowAtLaunch()
+        // (decided once: SwiftUI may make the App more than once)
+        _ = WhatsNew.pendingAtLaunch
     }
 
     var body: some Scene {

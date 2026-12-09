@@ -7,8 +7,8 @@ enum WhatsNew {
     /// The version the card describes; patch releases don't bring it back.
     static let version = "1.1"
     static let seenKey = "whatsNewSeen"
-    /// Set at launch, read once by the root view.
-    @MainActor static var pendingAtLaunch = false
+    /// Decided on first use, at launch; cleared by the root view once it has shown the card.
+    @MainActor static var pendingAtLaunch = shouldShowAtLaunch()
 
     struct Item: Identifiable {
         let symbol: String
@@ -49,8 +49,14 @@ enum WhatsNew {
         if arguments.contains("-memoryStore") { return false }
         guard defaults.string(forKey: seenKey) != version else { return false }
         defaults.set(version, forKey: seenKey)
-        let store = URL.applicationSupportDirectory.appending(path: "default.store")
-        return FileManager.default.fileExists(atPath: store.path(percentEncoded: false))
+        // SwiftData keeps the store in the app group's container when the app has one (it
+        // has, for the language packs and the widget), else in the app's own
+        let roots = [FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: RootOfTheDay.group)?
+                        .appending(path: "Library/Application Support"),
+                     URL.applicationSupportDirectory].compactMap { $0 }
+        return roots.contains {
+            FileManager.default.fileExists(atPath: $0.appending(path: "default.store").path(percentEncoded: false))
+        }
     }
 }
 

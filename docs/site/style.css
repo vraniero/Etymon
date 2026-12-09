@@ -10,3 +10,5 @@ a { color: var(--accent); }
 .updated { font-size: 0.9rem; }
 nav { margin-bottom: 32px; font-size: 0.95rem; }
 nav a { margin-right: 16px; }
+.byline { margin: 0 0 20px; font-size: 0.95rem; letter-spacing: 0.02em; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ffffff1f; font-size: 0.85rem; color: var(--muted); }

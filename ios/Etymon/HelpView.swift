@@ -194,7 +194,7 @@ struct HelpView: View {
                                 where you were. The date and time are added.
                                 """))
                     HelpRow(symbol: "brain",
-                            title: String(localized: "My brain", comment: "Help: the list of saved scenes"),
+                            title: String(localized: "Word Web", comment: "Help: the list of saved scenes"),
                             text: String(localized: """
                                 Everything you've saved, as a list or on a map. Open a scene to see \
                                 its picture with the network over it, as it was, and rename it or \
@@ -215,7 +215,7 @@ struct HelpView: View {
                                 before still work. Only new lookups need the server.
                                 """))
                 } header: {
-                    Text("Your brain")
+                    Text("Your Word Web")
                 }
 
                 Section("Other controls") {

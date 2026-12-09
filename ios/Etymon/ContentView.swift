@@ -134,7 +134,7 @@ struct ContentView: View {
                 }
                 }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("My brain", systemImage: "brain") { showLibrary = true }
+                    Button("Word Web", systemImage: "brain") { showLibrary = true }
                         .accessibilityIdentifier("library")
                 }
                 ToolbarItem(placement: .topBarTrailing) {

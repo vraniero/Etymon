@@ -97,7 +97,7 @@ struct HomeView: View {
                     .accessibilityIdentifier("homeGames")
                     .modifier(Arrive(shown: appeared, index: modes.count))
                 ModeTile(symbol: "brain",
-                         title: String(localized: "My brain", comment: "Home tile: the user's saved words"),
+                         title: String(localized: "Word Web", comment: "Home tile: the user's saved words"),
                          hint: String(localized: "Everything you saved, offline: as a list, on a map, as one network."),
                          color: IconPalette.coral, wide: true) { showLibrary = true }
                     .accessibilityIdentifier("homeLibrary")

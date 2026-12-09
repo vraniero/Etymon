@@ -39,7 +39,7 @@ final class HomeUITests: XCTestCase {
         leave.tap()
         XCTAssertTrue(app.buttons["home-Photo"].waitForExistence(timeout: 5))
 
-        // My brain from home
+        // Word Web from home
         app.buttons["homeLibrary"].tap()
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 5))
         attach(app, "library from home")

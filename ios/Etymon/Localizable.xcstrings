@@ -9591,35 +9591,6 @@
         }
       }
     },
-    "My brain" : {
-      "comment" : "Help: the list of saved scenes\nHome tile: the user's saved words",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il mio cervello"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mi cerebro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mon cerveau"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mein Gehirn"
-          }
-        }
-      }
-    },
     "Name the cousins" : {
       "localizations" : {
         "it" : {
@@ -15831,6 +15802,35 @@
         }
       }
     },
+    "Word Web" : {
+      "comment" : "Help: the list of saved scenes\nHome tile: the user's saved words",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rete di parole"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de palabras"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toile de mots"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wortnetz"
+          }
+        }
+      }
+    },
     "Word frequencies" : {
       "comment" : "Credits: source of word frequencies",
       "localizations" : {
@@ -16361,30 +16361,30 @@
         }
       }
     },
-    "Your brain" : {
+    "Your Word Web" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo cervello"
+            "value" : "La tua rete di parole"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu cerebro"
+            "value" : "Tu red de palabras"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre cerveau"
+            "value" : "Votre toile de mots"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Gehirn"
+            "value" : "Dein Wortnetz"
           }
         }
       }

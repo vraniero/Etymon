@@ -218,7 +218,7 @@ struct LibraryView: View {
                     map
                 }
             }
-            .navigationTitle("My brain")
+            .navigationTitle("Word Web")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $search, prompt: "Words, objects, places")
             .toolbar {

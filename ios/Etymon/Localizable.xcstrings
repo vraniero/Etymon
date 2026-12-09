@@ -3468,6 +3468,34 @@
         }
       }
     },
+    "A brighter Etymon" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Etymon più luminoso"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Etymon más luminoso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Etymon plus lumineux"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein helleres Etymon"
+          }
+        }
+      }
+    },
     "A chain of %lld words" : {
       "localizations" : {
         "it" : {
@@ -3630,6 +3658,34 @@
         }
       }
     },
+    "A new home screen, examples to tap in Type, a sign to try in Photo, and clear news when a language is still downloading." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una nuova schermata iniziale, esempi da toccare in Scrivi, un cartello da provare in Foto e avvisi chiari quando una lingua si sta ancora scaricando."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una nueva pantalla de inicio, ejemplos para tocar en Escribir, un cartel para probar en Foto y avisos claros cuando un idioma aún se está descargando."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nouvel écran d'accueil, des exemples à toucher dans Écrire, un panneau à essayer dans Photo, et des messages clairs quand une langue est encore en téléchargement."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein neuer Startbildschirm, Beispiele zum Antippen in Tippen, ein Schild zum Ausprobieren in Foto und klare Hinweise, wenn eine Sprache noch geladen wird."
+          }
+        }
+      }
+    },
     "A new puzzle tomorrow." : {
       "localizations" : {
         "it" : {
@@ -3654,6 +3710,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Morgen gibt es ein neues Rätsel."
+          }
+        }
+      }
+    },
+    "A picture of your words and the root they come from, ready to send." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un'immagine delle tue parole e della radice da cui vengono, pronta da inviare."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una imagen de tus palabras y la raíz de la que vienen, lista para enviar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une image de vos mots et de la racine dont ils viennent, prête à envoyer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Bild deiner Wörter und der Wurzel, aus der sie stammen, fertig zum Senden."
           }
         }
       }
@@ -3711,6 +3795,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Schild, eine Speisekarte, eine Buchseite: Etymon liest die Wörter und zeichnet direkt aufs Foto, wo sie sich treffen."
+          }
+        }
+      }
+    },
+    "A widget for your Home Screen and Lock Screen." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un widget per la schermata Home e la schermata di blocco."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un widget para tu pantalla de inicio y tu pantalla de bloqueo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un widget pour votre écran d'accueil et votre écran verrouillé."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Widget für Home-Bildschirm und Sperrbildschirm."
           }
         }
       }
@@ -5170,6 +5282,34 @@
         }
       }
     },
+    "Continue" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        }
+      }
+    },
     "Conversation" : {
       "comment" : "What a saved Talk scene was on",
       "localizations" : {
@@ -6608,6 +6748,34 @@
         }
       }
     },
+    "Etymon now speaks Italian, Spanish, French and German, and connects Greek words too: 21 languages." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etymon ora parla italiano, spagnolo, francese e tedesco, e collega anche le parole greche: 21 lingue."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etymon ya habla español, italiano, francés y alemán, y también conecta palabras griegas: 21 idiomas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etymon parle désormais français, italien, espagnol et allemand, et relie aussi les mots grecs : 21 langues."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etymon spricht jetzt Deutsch, Italienisch, Spanisch und Französisch und verbindet auch griechische Wörter: 21 Sprachen."
+          }
+        }
+      }
+    },
     "Etymon reads the words around you and shows how they are related: words that descend from a **shared root**, and words that have the **same meaning** in different languages." : {
       "localizations" : {
         "it" : {
@@ -7091,6 +7259,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wer zuerst %lld hat, gewinnt – nach %lld Fehlern bist du raus"
+          }
+        }
+      }
+    },
+    "Five rounds of Impostor a day, the same for everyone, with a streak to keep." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinque round di Impostore al giorno, uguali per tutti, con una serie da mantenere."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinco rondas de Impostor al día, las mismas para todos, con una racha que mantener."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinq manches d'Imposteur par jour, les mêmes pour tous, avec une série à tenir."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fünf Runden Hochstapler am Tag, für alle gleich, mit einer Serie zum Halten."
           }
         }
       }
@@ -9587,6 +9783,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewegen"
+          }
+        }
+      }
+    },
+    "My network is now Word Web: everything you saved, as a list, on a map, or as one web." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mia rete ora si chiama Rete di parole: tutto ciò che hai salvato, come elenco, su una mappa o come un'unica rete."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi red ahora se llama Red de palabras: todo lo que guardaste, como lista, en un mapa o como una sola red."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon réseau s'appelle désormais Toile de mots : tout ce que vous avez enregistré, en liste, sur une carte ou en une seule toile."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Netz heißt jetzt Wortnetz: alles, was du gespeichert hast, als Liste, auf einer Karte oder als ein einziges Netz."
           }
         }
       }
@@ -12692,6 +12916,34 @@
         }
       }
     },
+    "Share cards" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagini da condividere"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjetas para compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartes à partager"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten zum Teilen"
+          }
+        }
+      }
+    },
     "Share result" : {
       "localizations" : {
         "it" : {
@@ -15520,6 +15772,62 @@
         }
       }
     },
+    "What's new" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        }
+      }
+    },
+    "What's new in %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità della %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades de la %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés de la %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in %@"
+          }
+        }
+      }
+    },
     "When" : {
       "localizations" : {
         "it" : {
@@ -16418,6 +16726,34 @@
         }
       }
     },
+    "Your language, and Greek" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua lingua, e il greco"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu idioma, y el griego"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre langue, et le grec"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sprache, und Griechisch"
+          }
+        }
+      }
+    },
     "a shared ancestor" : {
       "localizations" : {
         "it" : {
@@ -16817,6 +17153,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hochstapler"
+          }
+        }
+      }
+    },
+    "in Etymon %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in Etymon %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en Etymon %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dans Etymon %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in Etymon %@"
           }
         }
       }

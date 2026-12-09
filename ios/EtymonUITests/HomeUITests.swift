@@ -114,6 +114,26 @@ final class HomeUITests: XCTestCase {
         attach(app, "version")
     }
 
+    func testWhatsNew() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-api", "http://localhost:8000", "-memoryStore", "-whatsNew"]
+        app.launch()
+
+        // shown after the splash, over Home
+        let card = app.staticTexts["What's new"]
+        XCTAssertTrue(card.waitForExistence(timeout: 6))
+        XCTAssertTrue(app.staticTexts["Word Web"].exists)
+        attach(app, "whats new")
+        app.buttons["whatsNewContinue"].tap()
+        XCTAssertTrue(app.buttons["home-Type"].waitForExistence(timeout: 5))
+
+        // and again from Help
+        app.buttons["homeHelp"].tap()
+        XCTAssertTrue(app.buttons["helpWhatsNew"].waitForExistence(timeout: 5))
+        app.buttons["helpWhatsNew"].tap()
+        XCTAssertTrue(app.buttons["whatsNewContinue"].waitForExistence(timeout: 5))
+    }
+
     private func attach(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name

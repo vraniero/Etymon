@@ -4,6 +4,7 @@ import SwiftUI
 /// Opened from the ? button in the toolbar. Keep in step with "Using the app" in README.md.
 struct HelpView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var showWhatsNew = false
 
     var body: some View {
         NavigationStack {
@@ -14,6 +15,13 @@ struct HelpView: View {
                         words that descend from a **shared root**, and words that have the \
                         **same meaning** in different languages.
                         """)
+                }
+
+                Section {
+                    Button { showWhatsNew = true } label: {
+                        Label("What's new in \(WhatsNew.version)", systemImage: "sparkles")
+                    }
+                    .accessibilityIdentifier("helpWhatsNew")
                 }
 
                 Section("Modes") {
@@ -324,6 +332,7 @@ struct HelpView: View {
             }
             .navigationTitle("How it works")
             .toolbar { Button("Done") { dismiss() } }
+            .sheet(isPresented: $showWhatsNew) { WhatsNewView() }
         }
     }
 }

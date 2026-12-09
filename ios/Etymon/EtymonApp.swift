@@ -5,6 +5,11 @@ import SwiftUI
 struct EtymonApp: App {
     @State private var showSplash = true
 
+    init() {
+        // before the saved-scenes store is opened: its file tells an update from a fresh install
+        WhatsNew.pendingAtLaunch = WhatsNew.shouldShowAtLaunch()
+    }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -32,6 +37,7 @@ struct RootView: View {
     @State private var mode: ContentView.Source? = ContentView.launchSource
     private let hasHome = ContentView.launchSource == nil
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showWhatsNew = false
     private var underTest: Bool { ProcessInfo.processInfo.arguments.contains("-memoryStore") }
 
     var body: some View {
@@ -53,6 +59,14 @@ struct RootView: View {
         }
         .overlay {
             if LanguagePacks.shared.preparing { PreparingDictionary() }
+        }
+        .sheet(isPresented: $showWhatsNew) { WhatsNewView() }
+        .task {
+            // after the splash has faded
+            guard WhatsNew.pendingAtLaunch else { return }
+            WhatsNew.pendingAtLaunch = false
+            try? await Task.sleep(for: .milliseconds(1400))
+            showWhatsNew = true
         }
         .task {
             // the dictionary's packs: not under UI tests, which run on an in-memory store

@@ -82,13 +82,15 @@ struct HomeView: View {
                 }
             }
             HStack(spacing: 10) {
-                ModeTile(symbol: "gamecontroller", title: "Games",
-                         hint: "Today's puzzle, Root Chain, Impostor, Cousin Hunt, Birthplace, Scavenger: play with the roots.",
+                ModeTile(symbol: "gamecontroller",
+                         title: String(localized: "Games", comment: "Home tile: opens the games"),
+                         hint: String(localized: "Today's puzzle, Root Chain, Impostor, Cousin Hunt, Birthplace, Scavenger: play with the roots."),
                          color: IconPalette.blue, wide: true) { showGames = true }
                     .accessibilityIdentifier("homeGames")
                     .modifier(Arrive(shown: appeared, index: modes.count))
-                ModeTile(symbol: "books.vertical", title: "My network",
-                         hint: "Everything you saved, offline: as a list, on a map, as one network.",
+                ModeTile(symbol: "books.vertical",
+                         title: String(localized: "My network", comment: "Home tile: the user's saved words"),
+                         hint: String(localized: "Everything you saved, offline: as a list, on a map, as one network."),
                          color: IconPalette.coral, wide: true) { showLibrary = true }
                     .accessibilityIdentifier("homeLibrary")
                     .modifier(Arrive(shown: appeared, index: modes.count + 1))
@@ -170,11 +172,11 @@ private struct CardPress: ButtonStyle {
 extension ContentView.Source {
     var title: String {
         switch self {
-        case .ar: "AR"
-        case .camera: "Camera"
-        case .photo: "Photo"
-        case .type: "Type"
-        case .talk: "Talk"
+        case .ar: String(localized: "AR", comment: "Home mode: augmented reality")
+        case .camera: String(localized: "Camera", comment: "Home mode: live camera")
+        case .photo: String(localized: "Photo", comment: "Home mode: pick a photo")
+        case .type: String(localized: "Type", comment: "Home mode: type or paste words")
+        case .talk: String(localized: "Talk", comment: "Home mode: listen to speech")
         }
     }
 
@@ -190,11 +192,11 @@ extension ContentView.Source {
 
     var blurb: String {
         switch self {
-        case .ar: "Point at signs, menus, books: their shared roots float in the room."
-        case .camera: "Point at text: the network is drawn over the video."
-        case .photo: "Pick a picture with text and see the network over it."
-        case .type: "Type or paste words; see how they connect."
-        case .talk: "Listen to a conversation: every word said grows its tree of ancestors."
+        case .ar: String(localized: "Point at signs, menus, books: their shared roots float in the room.")
+        case .camera: String(localized: "Point at text: the network is drawn over the video.")
+        case .photo: String(localized: "Pick a picture with text and see the network over it.")
+        case .type: String(localized: "Type or paste words; see how they connect.")
+        case .talk: String(localized: "Listen to a conversation: every word said grows its tree of ancestors.")
         }
     }
 

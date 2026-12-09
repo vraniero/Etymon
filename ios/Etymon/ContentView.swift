@@ -66,7 +66,7 @@ struct ContentView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 Picker("Source", selection: $source) {
-                    ForEach(Source.available) { Text($0.rawValue).tag($0) }
+                    ForEach(Source.available) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal).padding(.bottom, 8)
@@ -126,8 +126,10 @@ struct ContentView: View {
                             Button("Save to library…") { save() }
                             Button("Discard and start over", role: .destructive) { startOver() }
                         } message: {
-                            Text("The words and network so far go away. Save them to your library "
-                                 + "to keep them — saved scenes work offline.")
+                            Text("""
+                                The words and network so far go away. Save them to your library \
+                                to keep them — saved scenes work offline.
+                                """)
                         }
                 }
                 }
@@ -218,9 +220,11 @@ struct ContentView: View {
 
     /// "9 words · 2 shared roots · 1 same meaning · it"; a count of none is left out.
     static func countLine(words: Int, roots: Int, meanings: Int, language: String?) -> String {
-        var parts = [words == 1 ? "1 word" : "\(words) words"]
-        if roots > 0 { parts.append(roots == 1 ? "1 shared root" : "\(roots) shared roots") }
-        if meanings > 0 { parts.append("\(meanings) same meaning") }
+        var parts = [String(localized: "\(words) words", comment: "plural")]
+        if roots > 0 { parts.append(String(localized: "\(roots) shared roots", comment: "plural")) }
+        if meanings > 0 {
+            parts.append(String(localized: "\(meanings) same meaning", comment: "plural: words with the same meaning"))
+        }
         if let language { parts.append(language) }
         return parts.joined(separator: " · ")
     }
@@ -313,9 +317,9 @@ struct ContentView: View {
                 do {
                     let response = try await talk.sceneForSaving()
                     draft = SceneDraft(source: Source.talk.rawValue, response: response, language: nil,
-                                       picture: nil, object: "Conversation", note: talk.speakersSummary)
+                                       picture: nil, object: String(localized: "Conversation", comment: "What a saved Talk scene was on"), note: talk.speakersSummary)
                 } catch {
-                    talk.report("Couldn't save: \(error.localizedDescription)")
+                    talk.report(String(localized: "Couldn't save: \(error.localizedDescription)"))
                 }
             }
             return
@@ -565,7 +569,7 @@ private struct PhotoIllustration: View {
                         .position(p)
                 }
                 VStack(spacing: 0) {
-                    Text("pharmacia")
+                    Text(verbatim: "pharmacia")
                         .font(.system(size: 20, weight: .semibold, design: .serif)).italic()
                         .foregroundStyle(CardStyle.foil)
                         .shadow(color: IconPalette.gold.opacity(0.7), radius: 8)

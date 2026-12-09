@@ -26,7 +26,9 @@ struct BirthplaceView: View {
     static let europe = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 46, longitude: 18),
                                            span: MKCoordinateSpan(latitudeDelta: 40, longitudeDelta: 60))
 
-    private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1 ? "You" : "Player 1") }
+    private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1
+        ? String(localized: "You", comment: "Name of the player on this phone")
+        : String(localized: "Player \(1)", comment: "Default name of player number n")) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -44,10 +46,10 @@ struct BirthplaceView: View {
 
     private var header: some View {
         HStack {
-            ScorePill(label: "Round", value: "\(min(round, Self.rounds))/\(Self.rounds)", color: .white)
+            ScorePill(label: String(localized: "Round", comment: "Score pill: round n of m"), value: "\(min(round, Self.rounds))/\(Self.rounds)", color: .white)
             Spacer()
             if count == 1 {
-                ScorePill(label: "Score", value: "\(totals.first ?? 0)", color: Game.birthplace.color)
+                ScorePill(label: String(localized: "Score", comment: "Score pill: points so far"), value: "\(totals.first ?? 0)", color: Game.birthplace.color)
             } else {
                 HStack(spacing: 6) {
                     ForEach(0..<count, id: \.self) { p in
@@ -67,7 +69,7 @@ struct BirthplaceView: View {
                 Text("Where was it born?").font(.system(.title2, design: .serif))
                 Text("A word, and a map of Europe. Drop a pin where its oldest known ancestor was spoken — then follow the way it came.")
                 PlayersSetup(count: $count, names: $names,
-                             how: "Each drops a pin in secret on the same word, passing the phone; then all pins are shown.")
+                             how: String(localized: "Each drops a pin in secret on the same word, passing the phone; then all pins are shown."))
                 Button { start() } label: {
                     Text("Start").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
@@ -87,7 +89,8 @@ struct BirthplaceView: View {
                         .accessibilityIdentifier("birthWord")
                     Text(z.word.language).font(.caption).foregroundStyle(Game.birthplace.color)
                     if let p {
-                        Text(count == 1 ? "Where was it born? Tap the map." : "\(players[p]): where was it born? Tap the map.")
+                        Text(count == 1 ? String(localized: "Where was it born? Tap the map.")
+                             : String(localized: "\(players[p]): where was it born? Tap the map.", comment: "Birthplace: a player's name"))
                             .font(.caption).foregroundStyle(count == 1 ? .secondary : PlayerColors.color(p))
                     }
                 }
@@ -112,7 +115,8 @@ struct BirthplaceView: View {
                 if p == nil {
                     ForEach(0..<count, id: \.self) { q in
                         if let g = guesses[q] {
-                            Annotation(count == 1 ? "Your guess" : players[q], coordinate: g) {
+                            Annotation(count == 1 ? String(localized: "Your guess", comment: "Map pin: the player's guess") : players[q],
+                                       coordinate: g) {
                                 Image(systemName: "mappin.circle.fill").font(.title)
                                     .foregroundStyle(count == 1 ? IconPalette.coral : PlayerColors.color(q))
                             }
@@ -147,18 +151,21 @@ struct BirthplaceView: View {
                     .disabled(pin == nil)
                     .accessibilityIdentifier("birthGuess")
             } else if let born = z.node(z.born) {
-                Text("Born in \(born.language) as *\(born.word)*\(born.gloss.map { ", “\($0)”" } ?? "")")
+                Text(born.gloss.map { LocalizedStringKey("Born in \(born.language) as *\(born.word)*, “\($0)”") }
+                     ?? LocalizedStringKey("Born in \(born.language) as *\(born.word)*"))
                     .multilineTextAlignment(.center)
                 ForEach(0..<count, id: \.self) { q in
                     if let g = guesses[q], let lat = born.lat, let lon = born.lon {
-                        Text("\(count == 1 ? "" : players[q] + ": ")\(Int(Self.km(g, CLLocationCoordinate2D(latitude: lat, longitude: lon)))) km off · +\(points[q])")
+                        let km = Int(Self.km(g, CLLocationCoordinate2D(latitude: lat, longitude: lon)))
+                        (count == 1 ? Text("\(km) km off · +\(points[q])")
+                         : Text("\(players[q]): \(km) km off · +\(points[q])"))
                             .font(count == 1 ? .headline : .subheadline)
                             .foregroundStyle(count == 1 ? Game.birthplace.color : PlayerColors.color(q))
                     }
                 }
                 Text(journey(z).map { "\($0.0.word) (\($0.0.language))" }.reversed().joined(separator: " → "))
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                Button(round >= Self.rounds ? "See scores" : "Next word") { advance() }
+                Button(round >= Self.rounds ? String(localized: "See scores") : String(localized: "Next word")) { advance() }
                     .buttonStyle(.borderedProminent).tint(Game.birthplace.color)
                     .foregroundStyle(IconPalette.navy)
                     .accessibilityIdentifier("birthNext")
@@ -266,7 +273,7 @@ struct BirthplaceView: View {
         do {
             puzzle = try await api.birthplace(lang: GameLanguage.current)
         } catch {
-            self.error = "Couldn't find a word: \(error.localizedDescription)"
+            self.error = String(localized: "Couldn't find a word: \(error.localizedDescription)")
         }
     }
 }

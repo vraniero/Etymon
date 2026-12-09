@@ -8,9 +8,9 @@ enum TypeDisplay: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .story: return "Story"
-        case .tree: return "Tree"
-        case .map: return "Map"
+        case .story: return String(localized: "Story", comment: "Type screen display: connections as sentences")
+        case .tree: return String(localized: "Tree", comment: "Type screen display: network drawn as a tree")
+        case .map: return String(localized: "Map", comment: "Type screen display: network drawn on a map")
         }
     }
 }
@@ -154,13 +154,15 @@ struct TypeScreen: View {
                         .font(.system(size: 26, weight: .semibold, design: .serif))
                         .foregroundStyle(.white)
                         .shadow(color: IconPalette.gold.opacity(0.35), radius: 12)
-                    Text("Words from different languages often share an ancestor. Type a few and "
-                         + "see where they meet, or start with one of these.")
+                    Text("""
+                        Words from different languages often share an ancestor. Type a few and \
+                        see where they meet, or start with one of these.
+                        """)
                         .font(.subheadline).foregroundStyle(.white.opacity(0.7))
                 }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
                           spacing: 12) {
-                    ForEach(TypeExamples.all, id: \.title) { example in
+                    ForEach(TypeExamples.all, id: \.id) { example in
                         Button {
                             text = example.text
                             connect()
@@ -168,7 +170,7 @@ struct TypeScreen: View {
                             exampleCard(example)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityIdentifier("example-\(example.title)")
+                        .accessibilityIdentifier("example-\(example.id)")
                     }
                 }
             }
@@ -233,10 +235,13 @@ struct TypeScreen: View {
     private func summary(_ r: SceneResponse) -> String {
         let roots = r.connections.count, same = r.semanticLinks.count
         let forms = StoryList.formGroups(r).count
-        let parts = [roots > 0 ? "\(roots) shared root\(roots == 1 ? "" : "s")" : nil,
-                     same > 0 ? "\(same) same meaning" : nil,
-                     forms > 0 ? "\(forms) same word" : nil].compactMap { $0 }
-        return parts.isEmpty ? "No connections yet" : parts.joined(separator: " · ")
+        let parts = [roots > 0 ? String(localized: "\(roots) shared roots", comment: "plural") : nil,
+                     same > 0 ? String(localized: "\(same) same meaning",
+                                       comment: "plural: words with the same meaning") : nil,
+                     forms > 0 ? String(localized: "\(forms) same word",
+                                        comment: "plural: words that are forms of the same word") : nil]
+            .compactMap { $0 }
+        return parts.isEmpty ? String(localized: "No connections yet") : parts.joined(separator: " · ")
     }
 
     private var displayPicker: some View {
@@ -306,6 +311,8 @@ struct TypeScreen: View {
 /// Sample word sets for the empty Type screen.
 enum TypeExamples {
     struct Example {
+        /// Stable, not shown: the accessibility identifier ("example-Family").
+        let id: String
         let title: String
         let symbol: String
         let text: String
@@ -319,14 +326,19 @@ enum TypeExamples {
     }
 
     static let all = [
-        Example(title: "A sign in Milan", symbol: "signpost.right",
+        Example(id: "A sign in Milan",
+                title: String(localized: "A sign in Milan", comment: "Type example card title"),
+                symbol: "signpost.right",
                 text: "Farmacia aperta tutta la notte\npharmacy open all night", color: IconPalette.sky),
-        Example(title: "Family", symbol: "figure.2.and.child.holdinghands",
-                text: "padre father Vater père paternal", color: IconPalette.mint),
-        Example(title: "Night", symbol: "moon.stars",
-                text: "notte nuit Nacht noche night nocturnal", color: IconPalette.violet),
-        Example(title: "Heart", symbol: "heart",
-                text: "cuore heart Herz cœur cardiac", color: IconPalette.coral),
+        Example(id: "Family", title: String(localized: "Family", comment: "Type example card title"),
+                symbol: "figure.2.and.child.holdinghands",
+                text: "padre father Vater père paternal πατέρας", color: IconPalette.mint),
+        Example(id: "Night", title: String(localized: "Night", comment: "Type example card title"),
+                symbol: "moon.stars",
+                text: "notte nuit Nacht noche night nocturnal νύχτα", color: IconPalette.violet),
+        Example(id: "Heart", title: String(localized: "Heart", comment: "Type example card title"),
+                symbol: "heart",
+                text: "cuore heart Herz cœur cardiac καρδιά", color: IconPalette.coral),
     ]
 
     /// What `-demo` connects (screenshots, UI checks).
@@ -373,8 +385,10 @@ struct StoryList: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 10) {
                 if roots.isEmpty && meanings.isEmpty && forms.isEmpty {
-                    Text("No shared roots or meanings among these words yet. Add a few related "
-                         + "words — the same word in other languages works well.")
+                    Text("""
+                        No shared roots or meanings among these words yet. Add a few related \
+                        words — the same word in other languages works well.
+                        """)
                         .font(.subheadline).foregroundStyle(.secondary)
                         .padding(.vertical, 8)
                 }
@@ -400,13 +414,17 @@ struct StoryList: View {
         let isAncestor = group.words.filter { response.words[$0].terms.contains(group.meet) }
         let others = group.words.filter { !isAncestor.contains($0) }
         let subject = others.isEmpty ? group.words : others
-        let together = subject.count == 1 ? "comes" : subject.count == 2 ? "both come" : "all come"
+        let who = Self.list(subject.map { word($0) })
+        let language = meet?.language ?? "", root = ancestor(meet)
+        let sentence: Text = subject.count == 1 ? Text("\(who) comes from \(language) \(root)")
+            : subject.count == 2 ? Text("\(who) both come from \(language) \(root)")
+            : Text("\(who) all come from \(language) \(root)")
         let shared = sharedMeaning(of: group.words)
         return Button { onSelect(.term(group.meet)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Shared root", systemImage: "tree")
                     .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.gold.opacity(0.9))
-                Text("\(Self.list(subject.map { word($0) })) \(together) from \(meet?.language ?? "") \(ancestor(meet))")
+                sentence
                     .font(.body)
                 if let gloss = meet?.gloss, !gloss.isEmpty {
                     Text("“\(gloss)”").font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
@@ -439,7 +457,12 @@ struct StoryList: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Same meaning", systemImage: "equal.circle")
                 .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.mint)
-            Text("\(Self.list(group.words.map { word($0) })) \(group.words.count == 2 ? "both" : "all") mean “\(group.meaning)”, from different origins")
+            let who = Self.list(group.words.map { word($0) })
+            if group.words.count == 2 {
+                Text("\(who) both mean “\(group.meaning)”, from different origins")
+            } else {
+                Text("\(who) all mean “\(group.meaning)”, from different origins")
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
@@ -455,9 +478,11 @@ struct StoryList: View {
             response.words[$0].text.lowercased() == lemma?.word.lowercased()
         }
         let forms = group.words.filter { !base.contains($0) }
+        let who = Self.list(forms.map { word($0) })
         let sentence: Text = base.isEmpty
-            ? Text("\(Self.list(forms.map { word($0) })) are forms of the same word, \(ancestor(lemma))")
-            : Text("\(Self.list(forms.map { word($0) })) \(forms.count == 1 ? "is a form" : "are forms") of \(word(base[0]))")
+            ? Text("\(who) are forms of the same word, \(ancestor(lemma))")
+            : forms.count == 1 ? Text("\(who) is a form of \(word(base[0]))")
+            : Text("\(who) are forms of \(word(base[0]))")
         return Button { onSelect(.term(group.lemma)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Same word", systemImage: "equal.square")
@@ -479,7 +504,7 @@ struct StoryList: View {
         .accessibilityIdentifier("formCard")
     }
 
-    private func footnote(_ title: String, _ words: [Int]) -> some View {
+    private func footnote(_ title: LocalizedStringKey, _ words: [Int]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             FlowLayout(spacing: 6) {
@@ -508,10 +533,11 @@ struct StoryList: View {
 
     /// "a and b", "a, b and c".
     static func list(_ parts: [Text]) -> Text {
-        guard var out = parts.first else { return Text("") }
+        guard var out = parts.first else { return Text(verbatim: "") }
         for (i, part) in parts.dropFirst().enumerated() {
-            let separator = i == parts.count - 2 ? " and " : ", "
-            out = Text("\(out)\(separator)\(part)")
+            out = i == parts.count - 2
+                ? Text("\(out) and \(part)", comment: "A list: everything before, and the last item")
+                : Text("\(out), \(part)", comment: "A list: the items so far, and one more (not the last)")
         }
         return out
     }

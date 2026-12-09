@@ -136,7 +136,7 @@ private struct ClusterGraph: View {
                 ForEach(layout.links.filter { $0.skipped > 0 }, id: \.self) { link in
                     if let a = layout.items[link.from], let b = layout.items[link.to] {
                         let p = point(a, in: size, below: below), q = point(b, in: size, below: below)
-                        Text("+\(link.skipped) step\(link.skipped == 1 ? "" : "s")")
+                        Text("+\(link.skipped) steps", comment: "plural: steps a shortcut line leaves out")
                             .font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                             .padding(.horizontal, 5).padding(.vertical, 1)
                             .background(Capsule().fill(Color(.systemBackground).opacity(0.85)))
@@ -223,9 +223,14 @@ struct SearchDepthBar: View {
 
     private var summary: String {
         let limit = search.maxCost.formatted(), reached = search.reached.formatted()
-        let deepest = search.depth > 0 ? " · deepest connection \(search.depth.formatted())" : ""
-        let how = search.auto == true ? " (auto)" : ""
-        return "Searched \(reached) of \(limit)\(how)\(deepest)"
+        let deepest = search.depth.formatted()
+        switch (search.auto == true, search.depth > 0) {
+        case (true, true):
+            return String(localized: "Searched \(reached) of \(limit) (auto) · deepest connection \(deepest)")
+        case (true, false): return String(localized: "Searched \(reached) of \(limit) (auto)")
+        case (false, true): return String(localized: "Searched \(reached) of \(limit) · deepest connection \(deepest)")
+        case (false, false): return String(localized: "Searched \(reached) of \(limit)")
+        }
     }
 }
 

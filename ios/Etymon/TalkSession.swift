@@ -15,7 +15,7 @@ final class TalkSession {
         let number: Int  // in order of first speaking: its name and colour
         var lang: String?
         var words = 0
-        var title: String { "Speaker \(number)" }
+        var title: String { String(localized: "Speaker \(number)", comment: "A voice in Talk, by number") }
     }
 
     private(set) var graph = ExploreGraph()
@@ -247,17 +247,20 @@ final class TalkSession {
             if kept { understanding += 1 }
         case .unheard:
             understanding = max(understanding - 1, 0)
-            say("Heard a sound — no words in it")
+            say(String(localized: "Heard a sound — no words in it"))
         case .utterance(let u):
             connecting = false
             understanding = max(understanding - 1, 0)
             Task { await heard(text: u.text, lang: u.lang, voice: u.persona, detected: u.detected) }
         case .languages(let codes, let added):
             listenFor = codes
-            say("Heard \(TalkCaption.name(added)) — now listening for it too")
+            say(String(localized: "Heard \(TalkCaption.name(added)) — now listening for it too",
+                       comment: "Talk notice: a language name"))
         case .failed(let message):
             if listening {
-                error = APIClient.isLocal ? "Listening stopped: \(message)" : "Lost the server: \(message)"
+                error = APIClient.isLocal
+                    ? String(localized: "Listening stopped: \(message)", comment: "Talk error, then the reason")
+                    : String(localized: "Lost the server: \(message)", comment: "Talk error, then the reason")
                 stop()
             }
         }
@@ -353,7 +356,10 @@ final class TalkSession {
 
     /// Who spoke, for the saved scene's note: "Speaker 1 (it, 12 words) · Speaker 2 (en, 9)".
     var speakersSummary: String {
-        speakers.map { "\($0.title) (\([$0.lang, "\($0.words) words"].compactMap { $0 }.joined(separator: ", ")))" }
+        speakers.map {
+            let words = String(localized: "\($0.words) words", comment: "plural")
+            return "\($0.title) (\([$0.lang, words].compactMap { $0 }.joined(separator: ", ")))"
+        }
             .joined(separator: " · ")
     }
 

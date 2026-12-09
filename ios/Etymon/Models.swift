@@ -55,15 +55,16 @@ enum TreeDepth {
 
     static func title(_ steps: Int) -> String {
         switch steps {
-        case all: return "All steps"
-        case 0: return "Words and roots only"
-        case 1: return "1 step between"
-        default: return "\(steps) steps between"
+        case all: return String(localized: "All steps", comment: "Tree depth: draw every step between word and root")
+        case 0: return String(localized: "Words and roots only", comment: "Tree depth: no steps between")
+        default: return String(localized: "\(steps) steps between", comment: "plural; tree depth: steps drawn between word and root")
         }
     }
 
     /// Short, for buttons: "All" or "2".
-    static func short(_ steps: Int) -> String { steps == all ? "All" : "\(steps)" }
+    static func short(_ steps: Int) -> String {
+        steps == all ? String(localized: "All", comment: "Tree depth button: all steps") : "\(steps)"
+    }
 }
 
 /// How many words a scene can hold at once: past this the oldest drop off. Set in Settings.
@@ -224,14 +225,14 @@ struct WordResponse: Codable {
 /// Human wording for edge kinds.
 func describe(kind: String?) -> String {
     switch kind {
-    case "inherited": return "inherited from"
-    case "borrowed": return "borrowed from"
-    case "learned": return "learned borrowing from"
-    case "calque": return "calque of"
-    case "semantic_loan": return "meaning borrowed from"
-    case "derived": return "from"
-    case "component": return "built from"
-    case "root": return "root"
+    case "inherited": return String(localized: "inherited from", comment: "Edge kind, before an ancestor word")
+    case "borrowed": return String(localized: "borrowed from", comment: "Edge kind, before an ancestor word")
+    case "learned": return String(localized: "learned borrowing from", comment: "Edge kind, before an ancestor word")
+    case "calque": return String(localized: "calque of", comment: "Edge kind, before an ancestor word")
+    case "semantic_loan": return String(localized: "meaning borrowed from", comment: "Edge kind, before an ancestor word")
+    case "derived": return String(localized: "from", comment: "Edge kind: derived from, before an ancestor word")
+    case "component": return String(localized: "built from", comment: "Edge kind, before an ancestor word")
+    case "root": return String(localized: "root", comment: "Edge kind: the word's root")
     default: return ""
     }
 }
@@ -244,9 +245,9 @@ enum NetworkLayers: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .both: return "Both"
-        case .roots: return "Roots"
-        case .meanings: return "Meanings"
+        case .both: return String(localized: "Both", comment: "Network layers: shared roots and same meaning")
+        case .roots: return String(localized: "Roots", comment: "Network layers: shared roots only")
+        case .meanings: return String(localized: "Meanings", comment: "Network layers: same meaning only")
         }
     }
     var showsRoots: Bool { self != .meanings }
@@ -261,18 +262,18 @@ enum ExploreScope: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .whole: return "Whole network"
-        case .roots: return "Connections: shared roots"
-        case .meanings: return "Connections: same meaning"
-        case .both: return "Connections: both"
+        case .whole: return String(localized: "Whole network", comment: "Explore scope")
+        case .roots: return String(localized: "Connections: shared roots", comment: "Explore scope")
+        case .meanings: return String(localized: "Connections: same meaning", comment: "Explore scope")
+        case .both: return String(localized: "Connections: both", comment: "Explore scope")
         }
     }
     var short: String {
         switch self {
-        case .whole: return "All"
-        case .roots: return "Roots"
-        case .meanings: return "Meanings"
-        case .both: return "Links"
+        case .whole: return String(localized: "All", comment: "Explore scope button: whole network")
+        case .roots: return String(localized: "Roots", comment: "Explore scope button: connections through shared roots")
+        case .meanings: return String(localized: "Meanings", comment: "Explore scope button: connections by same meaning")
+        case .both: return String(localized: "Links", comment: "Explore scope button: both kinds of connection")
         }
     }
     var keepsRoots: Bool { self == .roots || self == .both }

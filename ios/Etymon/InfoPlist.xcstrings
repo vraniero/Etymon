@@ -1,0 +1,181 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Etymon reads the words around you to show how they are related."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon legge le parole intorno a te per mostrarti come sono imparentate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon lee las palabras que te rodean para mostrarte cómo se emparentan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon lit les mots autour de vous pour montrer comment ils sont apparentés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon liest die Wörter um dich herum, um zu zeigen, wie sie verwandt sind."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Etymon reads the words in a photo to show how they are related."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon legge le parole in una foto per mostrarti come sono imparentate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon lee las palabras de una foto para mostrarte cómo se emparentan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon lit les mots d'une photo pour montrer comment ils sont apparentés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon liest die Wörter in einem Foto, um zu zeigen, wie sie verwandt sind."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Etymon listens to the people talking around you, to show how the words they say are related."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon ascolta le persone che parlano intorno a te, per mostrarti come sono imparentate le parole che dicono."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon escucha a las personas que hablan a tu alrededor para mostrarte cómo se emparentan las palabras que dicen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon écoute les personnes qui parlent autour de vous, pour montrer comment les mots qu'elles disent sont apparentés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon hört den Menschen um dich herum zu, um zu zeigen, wie die Wörter, die sie sagen, verwandt sind."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Etymon remembers where you found the words of a scene you save."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon ricorda dove hai trovato le parole di una scena che salvi."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon recuerda dónde encontraste las palabras de una escena que guardas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon se souvient de l'endroit où vous avez trouvé les mots d'une scène que vous enregistrez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon merkt sich, wo du die Wörter einer gespeicherten Szene gefunden hast."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Etymon turns what people say into words on your iPhone, to show how they are related."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon trasforma in parole ciò che dicono le persone, sul tuo iPhone, per mostrarti come sono imparentate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon convierte en palabras lo que dice la gente, en tu iPhone, para mostrarte cómo se emparentan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon transforme en mots ce que disent les gens, sur votre iPhone, pour montrer comment ils sont apparentés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etymon macht aus dem Gesagten Wörter, auf deinem iPhone, um zu zeigen, wie sie verwandt sind."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

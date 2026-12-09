@@ -40,9 +40,10 @@ enum Daily {
     /// "Etymon Daily #8 · Italian", the squares, the streak and where to get the app.
     static func shareText(day: Int, lang: String, results: [Bool], streak: Int) -> String {
         let squares = results.map { $0 ? "🟩" : "🟥" }.joined()
-        var lines = ["Etymon Daily #\(day) · \(GameLanguage.name(lang))",
+        let language = GameLanguage.name(lang)
+        var lines = [String(localized: "Etymon Daily #\(day) · \(language)", comment: "Shared daily result: puzzle number and language"),
                      "\(squares) \(results.filter { $0 }.count)/\(rounds)"]
-        if streak > 1 { lines.append("🔥 \(streak)-day streak") }
+        if streak > 1 { lines.append(String(localized: "🔥 \(streak)-day streak", comment: "Shared daily result")) }
         lines.append(appStoreURL)
         return lines.joined(separator: "\n")
     }

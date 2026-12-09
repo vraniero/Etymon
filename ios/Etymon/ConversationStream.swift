@@ -48,9 +48,9 @@ final class ConversationStream: @unchecked Sendable {
         case denied, noMicrophone, badURL
         var errorDescription: String? {
             switch self {
-            case .denied: return "Microphone access is off: allow it in Settings."
-            case .noMicrophone: return "No microphone available."
-            case .badURL: return "The server address isn't valid."
+            case .denied: return String(localized: "Microphone access is off: allow it in Settings.")
+            case .noMicrophone: return String(localized: "No microphone available.")
+            case .badURL: return String(localized: "The server address isn't valid.")
             }
         }
     }

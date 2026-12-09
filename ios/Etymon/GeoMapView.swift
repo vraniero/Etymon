@@ -6,7 +6,10 @@ enum NetworkStyle: String, CaseIterable, Identifiable {
     case tree, map
     static let storageKey = "networkStyle"
     var id: String { rawValue }
-    var title: String { self == .tree ? "Tree" : "Map" }
+    var title: String {
+        self == .tree ? String(localized: "Tree", comment: "Network style: levels of ancestry")
+                      : String(localized: "Map", comment: "Network style: words on a world map")
+    }
 }
 
 /// The network on a world map: every word sits where its language was spoken, and arcs run
@@ -116,7 +119,8 @@ struct GeoMapView: View {
             } else if let problem {
                 note(problem).onTapGesture { self.problem = nil }
             } else if !geo.unplaced.isEmpty {
-                note("Not on the map: " + geo.unplaced.map { label(for: $0) }.joined(separator: ", "))
+                let words = geo.unplaced.map { label(for: $0) }.joined(separator: ", ")
+                note(String(localized: "Not on the map: \(words)", comment: "A list of words"))
             }
         }
     }
@@ -154,7 +158,7 @@ struct GeoMapView: View {
             defer { loading = false }
             do {
                 let r = try await APIClient.fromSettings().word(word.text, lang: word.lang)
-                if let j = Journey.fromWord(r) { begin(j) } else { problem = "No known ancestors for \(word.text)" }
+                if let j = Journey.fromWord(r) { begin(j) } else { problem = String(localized: "No known ancestors for \(word.text)") }
             } catch {
                 problem = error.localizedDescription
             }
@@ -444,9 +448,11 @@ private struct MapLegend: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("ancestor → descendant").font(.caption2.bold())
             HStack(spacing: 8) {
-                swatch(.blue, "inherited")
-                swatch(.orange, "borrowed")
-                if hasMeanings { swatch(.green, "same meaning") }
+                swatch(.blue, String(localized: "inherited", comment: "Map legend: an inherited word"))
+                swatch(.orange, String(localized: "borrowed", comment: "Map legend: a borrowed word"))
+                if hasMeanings {
+                    swatch(.green, String(localized: "same meaning", comment: "Map legend: words with the same meaning"))
+                }
             }
             Text("proto-language homelands are estimates")
                 .font(.system(size: 9)).foregroundStyle(.secondary)

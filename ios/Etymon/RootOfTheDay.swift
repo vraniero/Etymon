@@ -26,7 +26,8 @@ struct DailyRoot: Codable, Hashable {
 
     static let sample = DailyRoot(
         day: RootOfTheDay.dayKey(.now), word: "lux", language: "Latin", gloss: "light",
-        reconstructed: false, lang: "it", languageName: "Italian",
+        reconstructed: false, lang: "it",
+        languageName: String(localized: "Italian", comment: "Language name, in the widget's sample"),
         examples: ["luce", "lucido", "lustro", "lucerna", "illustre"], total: 14)
 }
 

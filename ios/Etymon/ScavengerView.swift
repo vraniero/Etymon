@@ -32,7 +32,7 @@ struct ScavengerView: View {
                 ScrollView {
                     VStack(spacing: 14) {
                         Text("\(players[winner]) found \(Self.target) first!").foregroundStyle(.secondary)
-                        Leaderboard(names: players, scores: scores, unit: "found")
+                        Leaderboard(names: players, scores: scores, unit: String(localized: "found", comment: "Leaderboard: unit after a player's number of finds"))
                         HStack {
                             Button("Play again") { start() }
                                 .buttonStyle(.borderedProminent).tint(Game.scavenger.color)
@@ -69,7 +69,9 @@ struct ScavengerView: View {
         }
     }
 
-    private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1 ? "You" : "Player 1") }
+    private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1
+        ? String(localized: "You", comment: "Name of the player on this phone")
+        : String(localized: "Player \(1)", comment: "Default name of player number n")) }
 
     private var setup: some View {
         ScrollView {
@@ -77,7 +79,7 @@ struct ScavengerView: View {
                 Text("A word hunt in the real world").font(.system(.title2, design: .serif))
                 Text("You'll get an ancestor — Latin *rex*, “king”. Find a word that comes from it on a sign, a menu, a label, a book, and photograph it.")
                 PlayersSetup(count: $count, names: $names,
-                             how: "Everyone hunts for the same ancestor. Found one? Take the phone, pick your name, photograph it. First to \(Self.target) wins.")
+                             how: String(localized: "Everyone hunts for the same ancestor. Found one? Take the phone, pick your name, photograph it. First to \(Self.target) wins."))
                 Button { start() } label: {
                     Text("Start").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
@@ -92,7 +94,7 @@ struct ScavengerView: View {
         HStack {
             Spacer()
             if count == 1 {
-                ScorePill(label: "Found", value: "\(scores[0])", color: Game.scavenger.color)
+                ScorePill(label: String(localized: "Found", comment: "Score pill: words found so far"), value: "\(scores[0])", color: Game.scavenger.color)
             } else {
                 ForEach(0..<count, id: \.self) { p in
                     Text("\(scores[p])").font(.caption.weight(.bold).monospacedDigit())
@@ -173,7 +175,7 @@ struct ScavengerView: View {
                 .background(Game.scavenger.color.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
             }
 
-            Button(finds.isEmpty ? "Skip — another ancestor" : "Next ancestor") {
+            Button(finds.isEmpty ? String(localized: "Skip — another ancestor") : String(localized: "Next ancestor")) {
                 Task { await load() }
             }
             .buttonStyle(.bordered)
@@ -195,7 +197,7 @@ struct ScavengerView: View {
         busy = false
         let words = recognition.words.map(\.text)
         if words.isEmpty {
-            status = "No words read in that picture."
+            status = String(localized: "No words read in that picture.")
             return
         }
         await check(words)
@@ -214,18 +216,20 @@ struct ScavengerView: View {
                 withAnimation { finds += result.found.map { ($0, result) } }
                 let who = count == 1 ? 0 : claimant
                 if first { scores[who] += 1 }
-                status = "Found\(count == 1 ? "" : " by \(players[who])")! “\(hit.text)” comes from \(target.root.word)."
+                status = count == 1
+                    ? String(localized: "Found! “\(hit.text)” comes from \(target.root.word).")
+                    : String(localized: "Found by \(players[who])! “\(hit.text)” comes from \(target.root.word).")
                 if count > 1, scores[who] >= Self.target {
                     try? await Task.sleep(for: .seconds(1.5))
                     withAnimation { winner = who }
                 }
             } else {
                 status = words.count == 1
-                    ? "“\(words[0])” doesn't come from \(target.root.word). Keep looking."
-                    : "None of the \(words.count) words read comes from \(target.root.word). Keep looking."
+                    ? String(localized: "“\(words[0])” doesn't come from \(target.root.word). Keep looking.")
+                    : String(localized: "None of the \(words.count) words read comes from \(target.root.word). Keep looking.")
             }
         } catch {
-            status = "Can't reach the server."
+            status = String(localized: "Can't reach the server.")
         }
     }
 
@@ -246,7 +250,7 @@ struct ScavengerView: View {
             // the game's language only shapes the ancestor; finds can be in any language
             target = try await api.gameRoot(lang: GameLanguage.current)
         } catch {
-            self.error = "Couldn't find an ancestor: \(error.localizedDescription)"
+            self.error = String(localized: "Couldn't find an ancestor: \(error.localizedDescription)")
         }
     }
 }

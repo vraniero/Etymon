@@ -80,8 +80,10 @@ final class LanguagePacks {
     /// What a pack holds, for people: "Italian", "rarer English words", "ancient roots".
     static func title(of pack: String) -> String {
         switch pack {
-        case core: return "ancient roots"
-        case rareEnglish: return "rarer English words"
+        case core: return String(localized: "ancient roots",
+                                 comment: "Language pack, mid-sentence (may be capitalized at the start): 'Ancient roots didn't download'")
+        case rareEnglish: return String(localized: "rarer English words",
+                                        comment: "Language pack, mid-sentence (may be capitalized at the start)")
         default: return name(of: String(pack.dropFirst("graph-".count)))
         }
     }
@@ -281,7 +283,7 @@ final class LanguagePacks {
 
     /// A language's name in the phone's language: "Italian", "Serbo-Croatian".
     static func name(of language: String) -> String {
-        if language == "sh" { return "Serbo-Croatian" }
+        if language == "sh" { return String(localized: "Serbo-Croatian", comment: "Language name") }
         return Locale.current.localizedString(forLanguageCode: language) ?? language
     }
 }

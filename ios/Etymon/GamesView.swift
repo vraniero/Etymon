@@ -62,12 +62,12 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
 
     var title: String {
         switch self {
-        case .daily: "Daily Impostor"
-        case .chain: "Root Chain"
-        case .impostor: "Impostor"
-        case .hunt: "Cousin Hunt"
-        case .birthplace: "Birthplace"
-        case .scavenger: "Scavenger"
+        case .daily: String(localized: "Daily Impostor", comment: "Game name: the daily puzzle")
+        case .chain: String(localized: "Root Chain", comment: "Game name: link words through shared ancestors")
+        case .impostor: String(localized: "Impostor", comment: "Game name: spot the word that is not of the family")
+        case .hunt: String(localized: "Cousin Hunt", comment: "Game name: name descendants of a root against the clock")
+        case .birthplace: String(localized: "Birthplace", comment: "Game name: guess on a map where a word was born")
+        case .scavenger: String(localized: "Scavenger", comment: "Game name: photograph a word from a root in the world")
         }
     }
 
@@ -84,21 +84,21 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
 
     var blurb: String {
         switch self {
-        case .daily: "Five rounds of Impostor, the same for everyone today. Keep your streak going."
-        case .chain: "Take turns linking words through shared ancestors. Against Etymon or a friend."
-        case .impostor: "Four words, three of one family. Spot the one that only looks the part."
-        case .hunt: "An ancient root, sixty seconds: name as many of its living descendants as you can."
-        case .birthplace: "Where was this word born? Drop a pin, then follow its journey."
-        case .scavenger: "Find a word from a given root in the world around you, and photograph it."
+        case .daily: String(localized: "Five rounds of Impostor, the same for everyone today. Keep your streak going.")
+        case .chain: String(localized: "Take turns linking words through shared ancestors. Against Etymon or a friend.")
+        case .impostor: String(localized: "Four words, three of one family. Spot the one that only looks the part.")
+        case .hunt: String(localized: "An ancient root, sixty seconds: name as many of its living descendants as you can.")
+        case .birthplace: String(localized: "Where was this word born? Drop a pin, then follow its journey.")
+        case .scavenger: String(localized: "Find a word from a given root in the world around you, and photograph it.")
         }
     }
 
     var players: String {
         switch self {
-        case .chain: "1–6 players"
-        case .daily: "1 player"
-        case .impostor, .birthplace, .scavenger: "1–6 players"
-        case .hunt: "1–6 players"
+        case .chain: String(localized: "1–6 players", comment: "Game card badge: how many can play")
+        case .daily: String(localized: "1 player", comment: "Game card badge: how many can play")
+        case .impostor, .birthplace, .scavenger: String(localized: "1–6 players", comment: "Game card badge: how many can play")
+        case .hunt: String(localized: "1–6 players", comment: "Game card badge: how many can play")
         }
     }
 
@@ -114,7 +114,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
-/// The language the games are played in: one of the twenty Etymon reads, or any.
+/// The language the games are played in: one of the twenty-one Etymon reads, or any.
 enum GameLanguage {
     static let storageKey = "gameLanguage"
 
@@ -126,10 +126,10 @@ enum GameLanguage {
 
     /// In the phone's language, as elsewhere in the app.
     static func name(_ code: String?) -> String {
-        code.map(TalkCaption.name) ?? "Any language"
+        code.map(TalkCaption.name) ?? String(localized: "Any language", comment: "Game language choice: no particular language")
     }
 
-    /// The twenty, by name.
+    /// The twenty-one, by name.
     static var all: [String] {
         WordExtractor.languages.sorted { name($0) < name($1) }
     }
@@ -217,7 +217,9 @@ private struct DailyCard: View {
                 }
             }
             Spacer(minLength: 0)
-            Text(record.finished ? "Result" : record.results.isEmpty ? "Play" : "Go on")
+            Text(record.finished ? String(localized: "Result", comment: "Daily card button: see today's result")
+                 : record.results.isEmpty ? String(localized: "Play", comment: "Daily card button: start today's puzzle")
+                 : String(localized: "Go on", comment: "Daily card button: resume today's puzzle"))
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 14).padding(.vertical, 7)
                 .background(IconPalette.gold, in: Capsule())
@@ -235,11 +237,15 @@ private struct DailyCard: View {
 
     private func status(_ record: DailyRecord) -> String {
         if record.finished {
-            return "\(record.results.map { $0 ? "🟩" : "🟥" }.joined())  \(record.score)/\(Daily.rounds) · new one tomorrow"
+            let squares = record.results.map { $0 ? "🟩" : "🟥" }.joined()
+            return String(localized: "\(squares)  \(record.score)/\(Daily.rounds) · new one tomorrow",
+                          comment: "Daily card: result squares, score out of rounds")
         }
         let left = Daily.rounds - record.results.count
-        return record.results.isEmpty ? "Five rounds of Impostor in \(GameLanguage.name(Daily.language)), the same for everyone"
-            : "\(left) round\(left == 1 ? "" : "s") to go"
+        let language = GameLanguage.name(Daily.language)
+        return record.results.isEmpty
+            ? String(localized: "Five rounds of Impostor in \(language), the same for everyone")
+            : String(localized: "\(left) rounds to go", comment: "plural")
     }
 }
 
@@ -262,7 +268,8 @@ struct PlayersSetup: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Stepper(value: $count, in: 1...6) {
-                Text(count == 1 ? "Solo" : "\(count) players")
+                Text(count == 1 ? String(localized: "Solo", comment: "Players stepper: one player alone")
+                     : String(localized: "\(count) players", comment: "plural"))
             }
             .accessibilityIdentifier("players")
             if count > 1 {
@@ -277,7 +284,7 @@ struct PlayersSetup: View {
 struct HandOff: View {
     let name: String
     let color: Color
-    var note = "The others look away!"
+    var note = String(localized: "The others look away!")
     let ready: () -> Void
 
     var body: some View {
@@ -302,14 +309,15 @@ struct HandOff: View {
 struct Leaderboard: View {
     let names: [String]
     let scores: [Int]
-    var unit = "points"
+    var unit = String(localized: "points", comment: "Leaderboard: unit after a player's score")
 
     var body: some View {
         let order = scores.indices.sorted { scores[$0] > scores[$1] }
         let best = scores.max() ?? 0
         VStack(spacing: 10) {
             let winners = order.filter { scores[$0] == best }
-            Text(winners.count == 1 ? "\(names[winners[0]]) wins" : "A draw")
+            Text(winners.count == 1 ? String(localized: "\(names[winners[0]]) wins", comment: "Leaderboard: the winner's name")
+                 : String(localized: "A draw", comment: "Leaderboard: several players share the best score"))
                 .font(.system(.title, design: .serif))
                 .accessibilityIdentifier("winner")
             ForEach(order, id: \.self) { p in
@@ -331,12 +339,13 @@ struct Leaderboard: View {
 struct PlayerNames: View {
     @Binding var names: [String]
     let count: Int
-    var first = "Player"
+    var first = String(localized: "Player", comment: "Placeholder for the first player's name")
 
     var body: some View {
         VStack(spacing: 8) {
             ForEach(0..<count, id: \.self) { i in
-                TextField(i == 0 ? first : "Player \(i + 1)", text: binding(i))
+                TextField(i == 0 ? first : String(localized: "Player \(i + 1)", comment: "Default name of player number n"),
+                          text: binding(i))
                     .textInputAutocapitalization(.words)
                     .padding(10)
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
@@ -354,10 +363,11 @@ struct PlayerNames: View {
     }
 
     /// The names typed, or "Player n" where none was.
-    static func resolved(_ names: [String], count: Int, first: String = "Player 1") -> [String] {
+    static func resolved(_ names: [String], count: Int, first: String = String(localized: "Player \(1)", comment: "Default name of player number n")) -> [String] {
         (0..<count).map { i in
             let typed = i < names.count ? names[i].trimmingCharacters(in: .whitespaces) : ""
-            return typed.isEmpty ? (i == 0 ? first : "Player \(i + 1)") : typed
+            return typed.isEmpty
+                ? (i == 0 ? first : String(localized: "Player \(i + 1)", comment: "Default name of player number n")) : typed
         }
     }
 }

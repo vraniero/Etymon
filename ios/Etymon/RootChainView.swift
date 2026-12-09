@@ -23,7 +23,9 @@ struct RootChainView: View {
     /// backend picks in the game's language.
     private func start() {
         let names = PlayerNames.resolved(setup.names, count: setup.people,
-                                         first: setup.vsApp && setup.people == 1 ? "You" : "Player 1")
+                                         first: setup.vsApp && setup.people == 1
+                                             ? String(localized: "You", comment: "Name of the player on this phone")
+                                             : String(localized: "Player \(1)", comment: "Default name of player number n"))
         let lang = GameLanguage.current
         starting = true
         error = nil
@@ -38,7 +40,7 @@ struct RootChainView: View {
                     word = opening.text
                     wordLang = opening.lang
                 } catch {
-                    self.error = "Couldn't find an opening word: \(error.localizedDescription)"
+                    self.error = String(localized: "Couldn't find an opening word: \(error.localizedDescription)")
                     return
                 }
             }
@@ -94,8 +96,8 @@ private struct ChainSetupView: View {
                     }
                 }
                 Stepper(value: $setup.people, in: setup.range) {
-                    Text(setup.vsApp ? "\(setup.people) \(setup.people == 1 ? "person" : "people") + Etymon"
-                         : "\(setup.people) players")
+                    Text(setup.vsApp ? String(localized: "\(setup.people) people + Etymon", comment: "plural")
+                         : String(localized: "\(setup.people) players", comment: "plural"))
                 }
                 .accessibilityIdentifier("chainPlayers")
                 if setup.people > 1 || !setup.vsApp {
@@ -128,13 +130,13 @@ private struct ChainSetupView: View {
             Text("Keep the chain growing")
                 .font(.system(.title2, design: .serif))
             Text(language.isEmpty
-                 ? "Take turns adding a word, in any language, that shares an ancestor with the last one: *father* → *padre* → *paternal*."
-                 : "Take turns adding a word in \(GameLanguage.name(language)) that shares an ancestor with the last one.")
+                 ? LocalizedStringKey("Take turns adding a word, in any language, that shares an ancestor with the last one: *father* → *padre* → *paternal*.")
+                 : LocalizedStringKey("Take turns adding a word in \(GameLanguage.name(language)) that shares an ancestor with the last one."))
             VStack(alignment: .leading, spacing: 6) {
                 Label("Not through the same ancestor as the link before", systemImage: "arrow.triangle.branch")
                 Label("No word played twice, in any form", systemImage: "repeat")
-                Label(language.isEmpty ? "+1 a link, +1 a new language, +1 an ancient root"
-                      : "+1 a link, +1 an ancient root", systemImage: "star")
+                Label(language.isEmpty ? String(localized: "+1 a link, +1 a new language, +1 an ancient root")
+                      : String(localized: "+1 a link, +1 an ancient root"), systemImage: "star")
                 Label("First to \(ChainRules.target) wins — \(ChainRules.lives) misses and you're out", systemImage: "heart")
             }
             .font(.callout)
@@ -223,7 +225,9 @@ private struct ChainBoard: View {
                 .overlay(RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(player.color.opacity(active ? 0.9 : 0.2), lineWidth: active ? 1.5 : 1))
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(player.name): \(player.score) points, \(player.lives) lives\(active ? ", to play" : "")")
+                .accessibilityLabel(active
+                    ? String(localized: "\(player.name): \(player.score) points, \(player.lives) lives, to play")
+                    : String(localized: "\(player.name): \(player.score) points, \(player.lives) lives"))
             }
         }
         .animation(.spring(duration: 0.4), value: game.turn)
@@ -241,8 +245,8 @@ private struct ChainBoard: View {
             let appTurn = game.current.isApp
             HStack(spacing: 8) {
                 if appTurn { ProgressView().controlSize(.small) }
-                Text(appTurn ? "Etymon is thinking…"
-                     : "\(game.current.name), a word linked to “\(game.last.text)”")
+                Text(appTurn ? String(localized: "Etymon is thinking…")
+                     : String(localized: "\(game.current.name), a word linked to “\(game.last.text)”"))
                     .font(.caption).foregroundStyle(.secondary)
                     .accessibilityIdentifier("chainTurn")
             }
@@ -292,7 +296,7 @@ private struct ChainBoard: View {
         let winner = game.winner.map { game.players[$0] }
         return VStack(spacing: 12) {
             if let message = game.message { Text(message).font(.callout).foregroundStyle(.secondary) }
-            Text(winner.map { $0.isApp ? "Etymon wins" : "\($0.name) wins!" } ?? "")
+            Text(winner.map { $0.isApp ? String(localized: "Etymon wins") : String(localized: "\($0.name) wins!") } ?? "")
                 .font(.system(.title, design: .serif))
                 .foregroundStyle(winner?.color ?? .white)
                 .accessibilityIdentifier("chainWinner")
@@ -358,7 +362,7 @@ private struct LinkRow: View {
                         .frame(width: 2, height: 14)
                     HStack(spacing: 6) {
                         Image(systemName: "arrow.triangle.merge").foregroundStyle(IconPalette.gold)
-                        Text(meet.map { "\($0.language) \($0.word)" } ?? "a shared ancestor")
+                        Text(meet.map { "\($0.language) \($0.word)" } ?? String(localized: "a shared ancestor"))
                             .font(.callout.italic())
                             .foregroundStyle(IconPalette.cream)
                         if let gloss = meet?.gloss, !gloss.isEmpty {

@@ -12,6 +12,10 @@ settings:
     # the app and its extension carry the same version (the App Store requires it)
     MARKETING_VERSION: "1.1"
     CURRENT_PROJECT_VERSION: "10"
+    # the interface is localized with String Catalogs (Localizable.xcstrings, InfoPlist.xcstrings):
+    # keys are the English text, extracted from the code when building
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 targets:
   Etymon:
     type: application
@@ -45,6 +49,8 @@ targets:
         NSLocalNetworkUsageDescription: Etymon talks to its development server on your network.
         # the dictionary comes in packs hosted by the App Store: a core, then each language
         ITSAppUsesNonExemptEncryption: false
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, it, es, fr, de]
         BAAppGroupID: group.com.ranierovirgilio.etymon
         BAHasManagedAssetPacks: true
         BAUsesAppleHosting: true

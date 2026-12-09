@@ -52,9 +52,9 @@ struct APIClient {
         case preparing
         var errorDescription: String? {
             switch self {
-            case .status(let code): return "Server returned \(code)"
-            case .offline: return "Offline, and not looked up before"
-            case .preparing: return "The dictionary is still being prepared"
+            case .status(let code): return String(localized: "Server returned \(code)", comment: "HTTP status code")
+            case .offline: return String(localized: "Offline, and not looked up before")
+            case .preparing: return String(localized: "The dictionary is still being prepared")
             }
         }
     }

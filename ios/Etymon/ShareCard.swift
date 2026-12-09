@@ -69,7 +69,7 @@ enum CardStyle {
     /// A word with its subscript digits (*ph₂tḗr) drawn small and low, as the serif type has
     /// none of its own.
     static func word(_ text: String, size: CGFloat) -> Text {
-        var result = Text("")
+        var result = Text(verbatim: "")
         var plain = ""
         for ch in text {
             if let scalar = ch.unicodeScalars.first, (0x2080...0x2089).contains(scalar.value) {
@@ -88,11 +88,11 @@ enum CardStyle {
     struct Footer: View {
         var body: some View {
             HStack(alignment: .lastTextBaseline, spacing: 6) {
-                Text("Etymon").font(.system(size: 19, weight: .semibold, design: .serif)).foregroundStyle(foil)
+                Text(verbatim: "Etymon").font(.system(size: 19, weight: .semibold, design: .serif)).foregroundStyle(foil)
                 Text("the roots behind the words around you")
                     .font(.system(size: 10)).foregroundStyle(.white.opacity(0.6))
                 Spacer(minLength: 0)
-                Text("App Store").font(.system(size: 9, weight: .semibold)).kerning(0.6)
+                Text(verbatim: "App Store").font(.system(size: 9, weight: .semibold)).kerning(0.6)
                     .foregroundStyle(.white.opacity(0.8))
                     .padding(.horizontal, 7).padding(.vertical, 3)
                     .overlay(Capsule().stroke(.white.opacity(0.35), lineWidth: 0.7))
@@ -112,7 +112,7 @@ struct RootShareCard: View {
 
     let words: [Word]
     let root: Node
-    var heading = "One root"
+    var heading = String(localized: "One root", comment: "Share card heading: words with one shared root")
 
     private var shown: [Word] { Array(words.prefix(6)) }
     private static let rootY: CGFloat = 288
@@ -152,7 +152,8 @@ struct RootShareCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(heading.uppercased())
                     .font(.system(size: 11, weight: .bold)).kerning(2).foregroundStyle(CardStyle.foil)
-                Text(languages > 1 ? "\(languages) languages, one ancestor" : "\(shown.count) words, one ancestor")
+                (languages > 1 ? Text("\(languages) languages, one ancestor", comment: "plural")
+                               : Text("\(shown.count) words, one ancestor", comment: "plural"))
                     .font(.system(size: 13, design: .serif).italic()).foregroundStyle(.white.opacity(0.75))
             }
             .padding(.leading, 24).padding(.top, 24)
@@ -245,10 +246,15 @@ struct RootShareCard: View {
     /// The text that goes with the picture.
     var message: String {
         let list = words.map(\.text)
-        let joined = list.count <= 2 ? list.joined(separator: " and ")
-            : list.dropLast().joined(separator: ", ") + " and " + list.last!
-        return "\(joined) \(list.count == 2 ? "both" : "all") come from \(root.language) \(root.word). "
-            + "Found with Etymon: \(Daily.appStoreURL)"
+        let head = list.dropLast().joined(separator: ", ")
+        let joined = list.count < 2 ? head + (list.last ?? "")
+            : String(localized: "\(head) and \(list.last!)", comment: "End of a list of words: “a, b and c”")
+        let url = Daily.appStoreURL
+        return list.count == 2
+            ? String(localized: "\(joined) both come from \(root.language) \(root.word). Found with Etymon: \(url)",
+                     comment: "Share text: two words, their root's language and word, the App Store link")
+            : String(localized: "\(joined) all come from \(root.language) \(root.word). Found with Etymon: \(url)",
+                     comment: "Share text: three or more words, their root's language and word, the App Store link")
     }
 }
 
@@ -289,7 +295,7 @@ struct DailyShareCard: View {
                         .foregroundStyle(LinearGradient(colors: [IconPalette.gold, IconPalette.coral],
                                                         startPoint: .top, endPoint: .bottom))
                         .shadow(color: IconPalette.coral.opacity(0.7), radius: 8)
-                    Text("\(streak)-day streak").foregroundStyle(.white)
+                    Text("\(streak)-day streak", comment: "plural").foregroundStyle(.white)
                 }
                 .font(.system(size: 16, weight: .semibold))
                 .padding(.horizontal, 14).padding(.vertical, 7)
@@ -308,10 +314,10 @@ struct DailyShareCard: View {
 
     private var verdict: String {
         switch score {
-        case Daily.rounds: "Perfect. Not fooled once."
-        case Daily.rounds - 1: "Sharp eye."
-        case 2...: "Not bad at all."
-        default: "Those impostors were sneaky."
+        case Daily.rounds: String(localized: "Perfect. Not fooled once.")
+        case Daily.rounds - 1: String(localized: "Sharp eye.", comment: "Daily result: one mistake")
+        case 2...: String(localized: "Not bad at all.")
+        default: String(localized: "Those impostors were sneaky.")
         }
     }
 
@@ -337,14 +343,14 @@ struct ShareCardButton<Card: View>: View {
     let card: Card
     let message: String
     var title = "Etymon"
-    var label = "Share"
+    var label: LocalizedStringKey = "Share"
     var identifier = "shareCard"
     @State private var image: UIImage?
 
     var body: some View {
         Group {
             if let image {
-                ShareLink(item: Image(uiImage: image), subject: Text("Etymon"), message: Text(message),
+                ShareLink(item: Image(uiImage: image), subject: Text(verbatim: "Etymon"), message: Text(message),
                           preview: SharePreview(title, image: Image(uiImage: image))) {
                     Label(label, systemImage: "square.and.arrow.up")
                 }
@@ -362,7 +368,7 @@ struct ShareCardButton<Card: View>: View {
 }
 
 extension ShareCardButton where Card == RootShareCard {
-    init(card: RootShareCard, label: String = "Share") {
+    init(card: RootShareCard, label: LocalizedStringKey = "Share") {
         self.init(card: card, message: card.message,
                   title: card.words.map(\.text).joined(separator: " · "), label: label)
     }

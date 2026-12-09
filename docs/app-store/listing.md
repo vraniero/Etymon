@@ -2,6 +2,9 @@
 
 Paste each field into App Store Connect (app "Etymon", version 1.0).
 
+The Italian, Spanish, French and German pages, and What's New, are in localized.json
+(push_localized.py puts them on a version being prepared); shared terms in glossary.md.
+
 ## Name (30 max)
 
 Etymon
@@ -94,7 +97,7 @@ None of our own: there is no server, account, analytics, advertising, payment or
 The dictionary is built from public data: Wiktionary (via Wiktextract), wordfreq word frequencies and Glottolog language locations.
 
 5. REGIONS
-The app works the same in every region: the same features and the same dictionary of 20 languages everywhere. The interface is in English.
+The app works the same in every region: the same features and the same dictionary of 20 languages everywhere. The interface is in English, Italian, Spanish, French and German; the word meanings come from English Wiktionary and are in English.
 
 6. THIRD-PARTY MATERIAL
 The etymologies, meanings and word forms come from Wiktionary, licensed CC BY-SA 4.0, which allows redistribution, including commercial, with attribution and under the same license. Etymon credits Wiktionary and Wiktextract in the app (Help > Credits) and on its support page, and its dictionary is shared under CC BY-SA 4.0 as well. Word frequencies: wordfreq (CC BY-SA 4.0). Language locations: Glottolog (CC BY 4.0). All credited in the app. No other protected material, and the app does not operate in a regulated industry.

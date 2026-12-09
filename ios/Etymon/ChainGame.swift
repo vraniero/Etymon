@@ -57,10 +57,10 @@ enum ChainRules {
     static func explain(_ verdict: Verdict) -> String {
         switch verdict {
         case .link: return ""
-        case .unknown: return "Etymon doesn't know that word. Try another — no life lost."
-        case .played(let word): return "“\(word)” has been played already."
-        case .noLink: return "No shared ancestor found with the last word."
-        case .sameRoot: return "That goes through the same ancestor as the last link. Branch somewhere else."
+        case .unknown: return String(localized: "Etymon doesn't know that word. Try another — no life lost.")
+        case .played(let word): return String(localized: "“\(word)” has been played already.")
+        case .noLink: return String(localized: "No shared ancestor found with the last word.")
+        case .sameRoot: return String(localized: "That goes through the same ancestor as the last link. Branch somewhere else.")
         }
     }
 }
@@ -74,12 +74,18 @@ enum ChainOpponent: Hashable {
 enum ChainLevel: String, CaseIterable, Identifiable {
     case easy, normal, hard
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .easy: String(localized: "Easy", comment: "Root Chain: Etymon's level")
+        case .normal: String(localized: "Normal", comment: "Root Chain: Etymon's level")
+        case .hard: String(localized: "Hard", comment: "Root Chain: Etymon's level")
+        }
+    }
     var blurb: String {
         switch self {
-        case .easy: "Common words, close relatives, in English and the last word's language."
-        case .normal: "Less common words, a bit further back."
-        case .hard: "Any of twenty languages, rare words, old roots."
+        case .easy: String(localized: "Common words, close relatives, in English and the last word's language.")
+        case .normal: String(localized: "Less common words, a bit further back.")
+        case .hard: String(localized: "Any of twenty-one languages, rare words, old roots.")
         }
     }
 }
@@ -132,7 +138,8 @@ final class ChainGame {
 
     /// `names`: the people taking turns on the phone, in order; Etymon joins last when
     /// it plays. Up to six in all.
-    init(opponent: ChainOpponent, names: [String] = ["You", "Friend"],
+    init(opponent: ChainOpponent, names: [String] = [String(localized: "You", comment: "Name of the player on this phone"),
+                                                      String(localized: "Friend", comment: "Default name of the second player")],
          start: String = ChainRules.starters.randomElement()!, startLang: String = "en",
          language: String? = nil) {
         self.opponent = opponent
@@ -176,7 +183,7 @@ final class ChainGame {
     /// dead end, nobody loses, and a new word is drawn.
     func pass() {
         guard !busy, !isOver else { return }
-        passTurn("\(current.name) passed.")
+        passTurn(String(localized: "\(current.name) passed.", comment: "Root Chain: a player's name"))
     }
 
     private func passTurn(_ why: String) {
@@ -212,7 +219,7 @@ final class ChainGame {
                 miss(ChainRules.explain(verdict))
             }
         } catch {
-            message = "Can't reach the server: \(error.localizedDescription). No life lost."
+            message = String(localized: "Can't reach the server: \(error.localizedDescription). No life lost.")
         }
     }
 
@@ -234,9 +241,15 @@ final class ChainGame {
         if !payers.isEmpty {
             withAnimation { for p in payers { players[p].lives -= 1 } }
             let names = payers.map { players[$0].name }
-            message = "There was a word: \(names.joined(separator: ", ")) \(names.count == 1 ? "loses" : "lose") a life."
+            let list = names.joined(separator: ", ")
+            message = names.count == 1
+                ? String(localized: "There was a word: \(list) loses a life.", comment: "Root Chain: one player's name")
+                : String(localized: "There was a word: \(list) lose a life.", comment: "Root Chain: several players' names, comma-separated")
             let out = payers.filter { players[$0].isOut }.map { players[$0].name }
-            if !out.isEmpty { message! += " \(out.joined(separator: ", ")) out." }
+            if !out.isEmpty {
+                let outList = out.joined(separator: ", ")
+                message! += " " + String(localized: "\(outList) out.", comment: "Root Chain: players' names, comma-separated, who have no lives left")
+            }
         }
         if players[turn].score >= ChainRules.target {
             winner = turn
@@ -269,7 +282,7 @@ final class ChainGame {
         guard let word else {
             // nothing new to draw: the best score wins
             winner = players.filter { !$0.isOut }.max { $0.score < $1.score }?.id
-            message = "Dead end, and no new word to draw."
+            message = String(localized: "Dead end, and no new word to draw.")
             return
         }
         stuck = []
@@ -277,7 +290,7 @@ final class ChainGame {
         withAnimation(.spring(duration: 0.5)) {
             moves.append(ChainMove(player: nil, text: word, lang: lang,
                                    language: GameLanguage.name(lang), link: nil, points: 0,
-                                   scene: nil, note: "Dead end — nobody could go on. A new word:"))
+                                   scene: nil, note: String(localized: "Dead end — nobody could go on. A new word:")))
         }
         played.insert(word.lowercased())
         if let entry = try? await api.word(word, lang: lang) {
@@ -293,7 +306,7 @@ final class ChainGame {
         message = why
         withAnimation { players[turn].lives -= 1 }
         if players[turn].isOut {
-            message = why + " \(current.name) is out."
+            message = why + " " + String(localized: "\(current.name) is out.", comment: "Root Chain: a player's name")
         }
         stuck.insert(turn)
         if let last = lastStanding {
@@ -326,14 +339,14 @@ final class ChainGame {
         if pause > 0 { try? await Task.sleep(for: .seconds(pause)) }
         busy = false
         guard let reply else {
-            passTurn("Etymon couldn't find a word, and passed.")
+            passTurn(String(localized: "Etymon couldn't find a word, and passed."))
             return
         }
         let before = moves.count
         await attempt(reply.text, lang: reply.lang)
         // its word came back unknown (offline, or a word the scene reads differently)
         if moves.count == before, current.isApp, !isOver {
-            passTurn("Etymon's word didn't hold up, and it passed.")
+            passTurn(String(localized: "Etymon's word didn't hold up, and it passed."))
         }
     }
 }

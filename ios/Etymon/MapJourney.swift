@@ -107,8 +107,9 @@ struct JourneyCard: View {
         let stop = journey.stop
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(journey.isFirst ? "The word you saw" : journey.isLast ? "Oldest known root"
-                     : "Step \(journey.index) of \(journey.stops.count - 1)")
+                Text(journey.isFirst ? String(localized: "The word you saw")
+                     : journey.isLast ? String(localized: "Oldest known root")
+                     : String(localized: "Step \(journey.index) of \(journey.stops.count - 1)"))
                     .font(.caption.weight(.semibold)).foregroundStyle(.indigo)
                 Spacer()
                 Button("Close", systemImage: "xmark.circle.fill", action: onClose)
@@ -117,7 +118,7 @@ struct JourneyCard: View {
             }
             if !journey.isFirst {
                 let previous = journey.stops[journey.index - 1].node
-                Text("\(previous.word) \(relation(stop.kind))")
+                Text(relation(previous.word, stop.kind))
                     .font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -163,13 +164,16 @@ struct JourneyCard: View {
         journey.index = min(max(journey.index + by, 0), journey.stops.count - 1)
     }
 
-    private func relation(_ kind: String?) -> String {
+    /// "padre inherited from": the word before, and how it came from this stop.
+    private func relation(_ word: String, _ kind: String?) -> String {
+        let from = String(localized: "\(word) from", comment: "Map journey: a word, then the older word it came from")
         switch kind {
-        case "root": return "goes back to the root"
-        case nil: return "from"
+        case "root": return String(localized: "\(word) goes back to the root")
+        case nil: return from
         default:
             let d = describe(kind: kind)
-            return d.isEmpty ? "from" : d
+            return d.isEmpty ? from
+                : String(localized: "\(word) \(d)", comment: "Map journey: a word, then how it came from the next (e.g. “inherited from”)")
         }
     }
 }

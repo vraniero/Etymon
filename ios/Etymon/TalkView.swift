@@ -32,6 +32,13 @@ struct TalkView: View {
     enum Vision: String, CaseIterable, Identifiable {
         case explore = "Explore", connect = "Connect"
         var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .explore: String(localized: "Explore", comment: "Talk view: the 3D space of word trees")
+            case .connect: String(localized: "Connect", comment: "Talk view: the network of connections")
+            }
+        }
     }
 
     var body: some View {
@@ -86,8 +93,10 @@ struct TalkView: View {
             Button("Save to library…", action: onSave)
             Button("Discard and start over", role: .destructive, action: onStartOver)
         } message: {
-            Text("The words and network so far go away. Save them to your library "
-                 + "to keep them — saved scenes work offline.")
+            Text("""
+                 The words and network so far go away. Save them to your library \
+                 to keep them — saved scenes work offline.
+                 """)
         }
         .background(Color(red: 0.05, green: 0.06, blue: 0.1))
         .environment(\.colorScheme, .dark)
@@ -118,7 +127,7 @@ struct TalkView: View {
     private var topBar: some View {
         HStack(spacing: 10) {
             Picker("View", selection: $view) {
-                ForEach(Vision.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(Vision.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .frame(maxWidth: 240)
@@ -229,16 +238,21 @@ struct TalkView: View {
         var parts: [String] = []
         if !chosen.isEmpty {
             let numbers = chosen.sorted().map(String.init).joined(separator: ", ")
-            parts.append(chosen.count == 1 ? "Speaker \(numbers)" : "Speakers \(numbers)")
+            parts.append(chosen.count == 1
+                ? String(localized: "Speaker \(numbers)", comment: "Talk filter: one speaker's number")
+                : String(localized: "Speakers \(numbers)", comment: "Talk filter: list of speaker numbers"))
         }
         switch scope {
         case .whole: break
-        case .roots: parts.append("Shared roots")
-        case .meanings: parts.append("Same meaning")
-        case .both: parts.append("Connections only")
+        case .roots: parts.append(String(localized: "Shared roots", comment: "Talk filter"))
+        case .meanings: parts.append(String(localized: "Same meaning", comment: "Talk filter"))
+        case .both: parts.append(String(localized: "Connections only", comment: "Talk filter"))
         }
         if treeDepth != TreeDepth.all {
-            parts.append(treeDepth == 0 ? "No steps between" : "\(treeDepth) step\(treeDepth == 1 ? "" : "s") between")
+            parts.append(treeDepth == 0
+                ? String(localized: "No steps between", comment: "Talk filter: steps between words and roots")
+                : String(localized: "\(treeDepth) steps between",
+                         comment: "Talk filter: steps between words and roots; plural"))
         }
         return parts
     }
@@ -251,8 +265,10 @@ struct TalkView: View {
             if session.isEmpty {
                 empty
             } else {
-                ExploreView(graph: session.graph, title: "Talk", follow: true,
-                            emptyHint: "Tap a word to explore it — or one of the words said:",
+                ExploreView(graph: session.graph,
+                            title: String(localized: "Talk", comment: "Title of the Talk mode's 3D space"),
+                            follow: true,
+                            emptyHint: String(localized: "Tap a word to explore it — or one of the words said:"),
                             speakers: chosen, showsHeader: false,
                             panelOnlyWhenSelected: true,
                             onTapEmpty: { immersive.toggle() },
@@ -287,15 +303,17 @@ struct TalkView: View {
             Spacer()
             Image(systemName: "bubble.left.and.text.bubble.right")
                 .font(.system(size: 54)).foregroundStyle(.secondary)
-            Text(session.listening ? "Listening — start talking." : "Tap the microphone below and talk.")
+            (session.listening ? Text("Listening — start talking.") : Text("Tap the microphone below and talk."))
                 .font(.title3.bold())
-            Text("Every word said grows its tree of ancestors here, in its speaker's colour. "
-                 + "When words meet in a shared root, or mean the same, they connect.")
+            Text("""
+                 Every word said grows its tree of ancestors here, in its speaker's colour. \
+                 When words meet in a shared root, or mean the same, they connect.
+                 """)
                 .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
             if !session.languages.isEmpty {
-                Text("Understands " + session.languages.map(TalkCaption.name).sorted()
-                    .joined(separator: ", "))
+                Text("Understands \(session.languages.map(TalkCaption.name).sorted().joined(separator: ", "))",
+                     comment: "Talk: list of languages understood")
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
             }
@@ -396,8 +414,10 @@ struct TalkOptions: View {
                 } header: {
                     Text("Steps between words and roots")
                 } footer: {
-                    Text("Words and the roots they share are always shown. Steps left out "
-                         + "become a dotted shortcut that says how many.")
+                    Text("""
+                         Words and the roots they share are always shown. Steps left out \
+                         become a dotted shortcut that says how many.
+                         """)
                 }
                 Section {
                     if session.speakers.isEmpty {
@@ -406,7 +426,8 @@ struct TalkOptions: View {
                         Button {
                             chosen = []
                         } label: {
-                            row(title: "Everyone", detail: nil, color: nil, on: chosen.isEmpty)
+                            row(title: String(localized: "Everyone", comment: "Talk options: all speakers"),
+                                detail: nil, color: nil, on: chosen.isEmpty)
                         }
                         .accessibilityIdentifier("speakerEveryone")
                         ForEach(session.speakers) { s in
@@ -414,7 +435,8 @@ struct TalkOptions: View {
                                 if chosen.contains(s.number) { chosen.remove(s.number) } else { chosen.insert(s.number) }
                             } label: {
                                 row(title: s.title,
-                                    detail: [s.lang.map(TalkCaption.name), "\(s.words) words"]
+                                    detail: [s.lang.map(TalkCaption.name),
+                                             String(localized: "\(s.words) words", comment: "plural")]
                                         .compactMap { $0 }.joined(separator: " · "),
                                     color: Color(NetworkScene.speakerColor(s.number)),
                                     on: chosen.contains(s.number))

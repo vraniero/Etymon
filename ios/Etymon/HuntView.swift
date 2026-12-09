@@ -39,7 +39,8 @@ struct HuntView: View {
             Text("Name the cousins").font(.system(.title2, design: .serif))
             Text("You'll get an ancient word — Latin *cor*, “heart”. In \(Self.seconds) seconds, type every living word you can think of that comes from it: *core*, *courage*, *cordial*, *corazón*…")
             Stepper(value: $players, in: 1...Self.maxPlayers) {
-                Text(players == 1 ? "Solo" : "\(players) players, one after another")
+                Text(players == 1 ? String(localized: "Solo", comment: "Players stepper: one player alone")
+                     : String(localized: "\(players) players, one after another", comment: "plural"))
             }
             .accessibilityIdentifier("huntPlayers")
             if players > 1 { PlayerNames(names: $names, count: players) }
@@ -81,10 +82,10 @@ struct HuntView: View {
             TimelineView(.periodic(from: .now, by: 0.25)) { context in
                 let left = max(0, endsAt.timeIntervalSince(context.date))
                 HStack {
-                    ScorePill(label: "Time", value: "\(Int(left.rounded(.up)))s",
+                    ScorePill(label: String(localized: "Time", comment: "Score pill: seconds left"), value: "\(Int(left.rounded(.up)))s",
                               color: left < 10 ? IconPalette.coral : .white)
                     Spacer()
-                    ScorePill(label: players > 1 ? name(p) : "Found",
+                    ScorePill(label: players > 1 ? name(p) : String(localized: "Found", comment: "Score pill: words found so far"),
                               value: "\(found[p].count)", color: color(p))
                 }
                 .onChange(of: left == 0) { _, over in if over { finish(p) } }
@@ -123,7 +124,8 @@ struct HuntView: View {
                 if let root { RootTitle(node: root.root, size: 28) }
                 ForEach(0..<players, id: \.self) { p in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(players > 1 ? "\(name(p)): \(found[p].count)" : "You found \(found[p].count)")
+                        Text(players > 1 ? String(localized: "\(name(p)): \(found[p].count)", comment: "Cousin Hunt result: a player's name and how many they found")
+                             : String(localized: "You found \(found[p].count)"))
                             .font(.headline).foregroundStyle(color(p))
                         ForEach(found[p], id: \.self) { f in
                             PathLine(path: f.path) { nodes[$0] }
@@ -165,8 +167,9 @@ struct HuntView: View {
     private var verdict: String {
         let best = (0..<players).map { found[$0].count }.max() ?? 0
         let top = (0..<players).filter { found[$0].count == best }
-        return top.count == 1 ? "\(name(top[0])) wins"
-            : "A draw: " + top.map(name).joined(separator: ", ")
+        let list = top.map(name).joined(separator: ", ")
+        return top.count == 1 ? String(localized: "\(name(top[0])) wins", comment: "Leaderboard: the winner's name")
+            : String(localized: "A draw: \(list)", comment: "Cousin Hunt: names of the players sharing the best score")
     }
 
     private func newRoot() async {
@@ -177,7 +180,7 @@ struct HuntView: View {
             nodes = [:]
             phase = .ready(0)
         } catch {
-            self.error = "Couldn't find a root: \(error.localizedDescription)"
+            self.error = String(localized: "Couldn't find a root: \(error.localizedDescription)")
             phase = .setup
         }
     }
@@ -201,7 +204,7 @@ struct HuntView: View {
         text = ""
         typing = true
         if found[p].contains(where: { $0.text.lowercased() == word.lowercased() }) {
-            message = "You have “\(word)” already."
+            message = String(localized: "You have “\(word)” already.")
             return
         }
         checking = true
@@ -214,18 +217,18 @@ struct HuntView: View {
                 if let hit = check.found.first {
                     // same word in another form (cuori after cuore) counts once
                     if found[p].contains(where: { $0.path.first == hit.path.first }) {
-                        message = "That's a form of one you have."
+                        message = String(localized: "That's a form of one you have.")
                     } else {
                         withAnimation { found[p].append(hit) }
                         message = nil
                     }
                 } else if !check.unknown.isEmpty {
-                    message = "Etymon doesn't know “\(word)”."
+                    message = String(localized: "Etymon doesn't know “\(word)”.")
                 } else {
-                    message = "“\(word)” doesn't come from \(root.root.word)."
+                    message = String(localized: "“\(word)” doesn't come from \(root.root.word).")
                 }
             } catch {
-                message = "Can't reach the server."
+                message = String(localized: "Can't reach the server.")
             }
         }
     }

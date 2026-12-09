@@ -44,7 +44,9 @@ struct ARInput: View {
                 HStack {
                     TreeDepthMenu()
                         .buttonStyle(.borderedProminent).tint(.gray)
-                    Button(paused ? "Collect" : "Hold", systemImage: paused ? "plus.viewfinder" : "pause.fill") {
+                    Button(paused ? String(localized: "Collect", comment: "AR button: start reading new words again")
+                                  : String(localized: "Hold", comment: "AR button: stop reading new words"),
+                           systemImage: paused ? "plus.viewfinder" : "pause.fill") {
                         paused.toggle()  // the network stays in place; no new words are read
                     }
                     .buttonStyle(.borderedProminent)

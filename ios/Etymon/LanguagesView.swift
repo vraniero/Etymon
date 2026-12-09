@@ -8,21 +8,29 @@ struct LanguagesView: View {
     var body: some View {
         List {
             Section {
-                row(LanguagePacks.core, title: "Core", detail: "Latin, Greek, Proto-Indo-European "
-                    + "and the other old languages every language goes back to.", removable: false)
+                row(LanguagePacks.core,
+                    title: String(localized: "Core", comment: "Settings › Languages: the core pack of ancient languages"),
+                    detail: String(localized: """
+                        Latin, Greek, Proto-Indo-European \
+                        and the other old languages every language goes back to.
+                        """),
+                    removable: false)
             }
             Section {
                 ForEach(WordExtractor.languages.sorted { LanguagePacks.name(of: $0) < LanguagePacks.name(of: $1) },
                         id: \.self) { language in
                     row(LanguagePacks.pack(for: language), title: LanguagePacks.name(of: language))
                 }
-                row(LanguagePacks.rareEnglish, title: "More English",
-                    detail: "Rarer English words, past the common ones.")
+                row(LanguagePacks.rareEnglish,
+                    title: String(localized: "More English", comment: "Settings › Languages: the pack of rarer English words"),
+                    detail: String(localized: "Rarer English words, past the common ones."))
             } header: {
                 Text("Languages")
             } footer: {
-                Text("Each language is downloaded once and then works offline. A language the "
-                     + "app reads that isn't here yet is offered as it comes up.")
+                Text("""
+                    Each language is downloaded once and then works offline. A language the \
+                    app reads that isn't here yet is offered as it comes up.
+                    """)
             }
         }
         .navigationTitle("Languages")
@@ -79,7 +87,9 @@ struct LanguagesView: View {
     }
 
     private func size(_ id: String) -> String {
-        guard let bytes = packs.sizes[id] else { return "Get" }
+        guard let bytes = packs.sizes[id] else {
+            return String(localized: "Get", comment: "Button: download a language (size not known yet)")
+        }
         return ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
     }
 }
@@ -144,9 +154,12 @@ struct LanguageOfferBanner: View {
     }
 
     private func sizeLine(_ language: String) -> String {
-        let bytes = packs.sizes[LanguagePacks.pack(for: language)]
-        let size = bytes.map { " (" + ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) + ")" } ?? ""
-        return "Download its words\(size) to find their roots."
+        guard let bytes = packs.sizes[LanguagePacks.pack(for: language)] else {
+            return String(localized: "Download its words to find their roots.")
+        }
+        let size = ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
+        return String(localized: "Download its words (\(size)) to find their roots.",
+                      comment: "The download size, e.g. 12 MB")
     }
 }
 
@@ -186,13 +199,23 @@ struct PackStatusBanner: View {
                     Text("Downloading \(names)… \(Int(packs.downloadProgress * 100))%")
                         .font(.subheadline.weight(.semibold))
                     ProgressView(value: packs.downloadProgress).tint(IconPalette.sky)
-                    Text(stalled(now) ? "Not moving? Some Wi-Fi networks block Apple's downloads: try mobile data."
-                                      : "Words in \(names) are found once it's in.")
+                    Text(stalled(now)
+                         ? String(localized: "Not moving? Some Wi-Fi networks block Apple's downloads: try mobile data.")
+                         : String(localized: "Words in \(names) are found once it's in.",
+                                  comment: "names: one language or a list, e.g. 'Italian and German'"))
                         .font(.caption).foregroundStyle(.secondary)
                 } else {
                     Text("\(list(failed).capitalizedFirst) didn't download")
                         .font(.subheadline.weight(.semibold))
-                    Text("Words in \(failed.count == 1 ? "it" : "them") aren't found until \(failed.count == 1 ? "it does" : "they do"). Check the connection: some Wi-Fi networks block Apple's downloads, so mobile data may work.")
+                    Text(failed.count == 1
+                         ? String(localized: """
+                             Words in it aren't found until it does. Check the connection: \
+                             some Wi-Fi networks block Apple's downloads, so mobile data may work.
+                             """, comment: "After 'Italian didn't download': one language")
+                         : String(localized: """
+                             Words in them aren't found until they do. Check the connection: \
+                             some Wi-Fi networks block Apple's downloads, so mobile data may work.
+                             """, comment: "After 'Italian and German didn't download': several languages"))
                         .font(.caption).foregroundStyle(.secondary)
                     Button("Try again") { Task { await packs.retryFailed() } }
                         .buttonStyle(.borderedProminent).tint(IconPalette.sky)
@@ -221,7 +244,9 @@ struct PackStatusBanner: View {
     private func list(_ ids: [String]) -> String {
         let names = ids.map(LanguagePacks.title(of:))
         guard names.count > 1 else { return names.first ?? "" }
-        return names.dropLast().joined(separator: ", ") + " and " + names.last!
+        let head = names.dropLast().joined(separator: ", ")
+        return String(localized: "\(head) and \(names.last!)",
+                      comment: "A list of languages: 'Italian, French' and 'German'")
     }
 }
 

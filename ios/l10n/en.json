@@ -1,0 +1,17 @@
+{
+  "%lld words": {"one": "%lld word", "other": "%lld words"},
+  "%lld words in %@": {"one": "%lld word in %@", "other": "%lld words in %@"},
+  "%lld rounds to go": {"one": "%lld round to go", "other": "%lld rounds to go"},
+  "%lld people + Etymon": {"one": "%lld person + Etymon", "other": "%lld people + Etymon"},
+  "%lld players": {"one": "%lld player", "other": "%lld players"},
+  "%lld steps between": {"one": "%lld step between", "other": "%lld steps between"},
+  "+%lld steps": {"one": "+%lld step", "other": "+%lld steps"},
+  "%lld shared roots": {"one": "%lld shared root", "other": "%lld shared roots"},
+  "%lld links": {"one": "%lld link", "other": "%lld links"},
+  "%lld scenes saved without a place": {"one": "%lld scene saved without a place", "other": "%lld scenes saved without a place"},
+  "%lld languages, one ancestor": {"one": "%lld language, one ancestor", "other": "%lld languages, one ancestor"},
+  "%lld words, one ancestor": {"one": "%lld word, one ancestor", "other": "%lld words, one ancestor"},
+  "%lld more descendants in the dictionary": {"one": "%lld more descendant in the dictionary", "other": "%lld more descendants in the dictionary"},
+  "Delete all %lld saved scenes?": {"one": "Delete the saved scene?", "other": "Delete all %lld saved scenes?"},
+  "%lld scenes · %lld different words. Explore all joins them into one network, also offline.": {"one": "%lld scene · %lld different words. Explore all joins them into one network, also offline.", "other": "%lld scenes · %lld different words. Explore all joins them into one network, also offline."}
+}

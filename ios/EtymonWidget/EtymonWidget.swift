@@ -114,7 +114,8 @@ struct RootWidgetView: View {
                     .foregroundStyle(.white.opacity(0.55))
                 rootTitle(root, size: 30)
                 Spacer(minLength: 0)
-                Text("\(root.total) words in \(root.languageName)")
+                Text("\(root.total) words in \(root.languageName)",
+                     comment: "plural: how many everyday words in a language come from the root, e.g. '14 words in Italian'")
                     .font(.caption2).foregroundStyle(.white.opacity(0.6))
             }
             .frame(maxWidth: .infinity, alignment: .leading)

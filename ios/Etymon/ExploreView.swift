@@ -8,9 +8,9 @@ import SwiftUI
 struct ExploreView: View {
     let graph: ExploreGraph
     /// Talk shows the same space, growing: its own title, no Back, the camera following.
-    var title = "Explore"
+    var title = String(localized: "Explore", comment: "Title of the 3D word network screen")
     var follow = false
-    var emptyHint = "Tap a word to explore it — or start from one seen in the scene:"
+    var emptyHint = String(localized: "Tap a word to explore it — or start from one seen in the scene:")
     /// Talk: only these speakers' words (and their trees); empty shows everyone.
     var speakers: Set<Int> = []
     /// Talk has its own controls (and counts) where the header would be.
@@ -107,14 +107,17 @@ struct ExploreView: View {
                         Button("Save to library…") { startOver.save() }
                         Button("Discard and start over", role: .destructive) { startOver.discard() }
                     } message: {
-                        Text("The words and network so far go away. Save them to your library "
-                             + "to keep them — saved scenes work offline.")
+                        Text("""
+                            The words and network so far go away. Save them to your library \
+                            to keep them — saved scenes work offline.
+                            """)
                     }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 6) {
                 Text(title).font(.headline)
-                Text("\(graph.nodes.count) words · \(graph.edges.count) links")
+                (Text("\(graph.nodes.count) words", comment: "plural") + Text(verbatim: " · ")
+                    + Text("\(graph.edges.count) links", comment: "plural"))
                     .font(.caption).foregroundStyle(.secondary)
                 HStack(spacing: 6) {
                     ExploreScopeMenu()
@@ -186,7 +189,7 @@ struct ExploreView: View {
                 withAnimation(.snappy) { detent = detent == .collapsed ? .peek : .collapsed }
             }
             .accessibilityElement()
-            .accessibilityLabel(detent == .collapsed ? "Show panel" : "Hide panel")
+            .accessibilityLabel(detent == .collapsed ? Text("Show panel") : Text("Hide panel"))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction {
                 withAnimation(.snappy) { detent = detent == .collapsed ? .peek : .collapsed }
@@ -238,8 +241,10 @@ struct ExploreView: View {
             details(node)
         } else {
             chips(graph.sceneWords.compactMap { graph.nodes[$0] }.map { ($0, nil) })
-            Text("Drag to turn · two fingers to move · pinch to zoom · press and hold a word to move it · "
-                 + "drag the handle to resize this panel")
+            Text("""
+                Drag to turn · two fingers to move · pinch to zoom · press and hold a word to move it · \
+                drag the handle to resize this panel
+                """)
                 .font(.caption2).foregroundStyle(.secondary)
         }
     }
@@ -283,19 +288,19 @@ struct ExploreView: View {
         }
         VStack(alignment: .leading, spacing: 8) {
             if !links.parents.isEmpty {
-                section("comes from", links.parents.compactMap { e in graph.nodes[e.b].map { ($0, e.kind) } })
+                section(String(localized: "comes from", comment: "Explore panel: a word's ancestors"), links.parents.compactMap { e in graph.nodes[e.b].map { ($0, e.kind) } })
             }
             if !links.children.isEmpty {
-                section("gave", links.children.compactMap { e in graph.nodes[e.a].map { ($0, e.kind) } })
+                section(String(localized: "gave", comment: "Explore panel: words that descend from this one"), links.children.compactMap { e in graph.nodes[e.a].map { ($0, e.kind) } })
             }
             if !links.meanings.isEmpty {
-                section("same meaning", links.meanings.compactMap { e in
+                section(String(localized: "same meaning", comment: "Explore panel: words that mean the same"), links.meanings.compactMap { e in
                     graph.nodes[e.a == node.id ? e.b : e.a].map { ($0, "= " + (e.meaning ?? "")) }
                 })
             }
         }
         if let total = node.totalChildren, total > links.children.count {
-            Text("\(total - links.children.count) more descendants in the dictionary")
+            Text("\(total - links.children.count) more descendants in the dictionary", comment: "plural")
                 .font(.caption2).foregroundStyle(.secondary)
         }
     }
@@ -303,7 +308,10 @@ struct ExploreView: View {
     private func section(_ title: String, _ items: [(ExploreGraph.XNode, String?)]) -> some View {
         let shown = 8
         return VStack(alignment: .leading, spacing: 4) {
-            Text(title + (items.count > shown ? "  (\(shown) of \(items.count))" : ""))
+            Text(items.count > shown
+                 ? String(localized: "\(title)  (\(shown) of \(items.count))",
+                          comment: "Explore panel section heading, with how many of its words are shown")
+                 : title)
                 .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             chips(Array(items.prefix(shown)))
         }
@@ -331,20 +339,22 @@ struct ExploreView: View {
 
     private func short(_ kind: String) -> String {
         switch kind {
-        case "inherited": return "inherited"
-        case "borrowed": return "borrowed"
-        case "learned": return "learned"
-        case "component": return "part"
-        case "root": return "root"
-        case "derived": return "from"
+        case "inherited": return String(localized: "inherited", comment: "Short edge label: inherited from")
+        case "borrowed": return String(localized: "borrowed", comment: "Short edge label: borrowed from")
+        case "learned": return String(localized: "learned", comment: "Short edge label: learned borrowing")
+        case "component": return String(localized: "part", comment: "Short edge label: a component of the word")
+        case "root": return String(localized: "root", comment: "Short edge label: the word's root")
+        case "derived": return String(localized: "from", comment: "Short edge label: derived from")
         default: return kind
         }
     }
 
     private func role(_ node: ExploreGraph.XNode) -> String? {
         switch node.role {
-        case .scene: return graph.speakers[node.id].map { "said by Speaker \($0)" } ?? "seen in the scene"
-        case .meeting: return "shared root"
+        case .scene:
+            return graph.speakers[node.id].map { String(localized: "said by Speaker \($0)") }
+                ?? String(localized: "seen in the scene")
+        case .meeting: return String(localized: "shared root", comment: "Explore: a node where words meet")
         case .ancestor: return nil
         case .expanded: return nil
         }
@@ -357,7 +367,7 @@ struct ExploreView: View {
             graph.expand(try await APIClient.fromSettings().neighbors(of: id))
             error = nil
         } catch {
-            self.error = "Couldn't expand: \(error.localizedDescription)"
+            self.error = String(localized: "Couldn't expand: \(error.localizedDescription)")
         }
     }
 }
@@ -604,7 +614,7 @@ struct NetworkScene: UIViewRepresentable {
 
         /// "+3 steps": how many steps a shortcut leaves out, at its middle.
         private static func skipLabel(_ count: Int) -> SCNNode {
-            let text = (count == 1 ? "+1 step" : "+\(count) steps") as NSString
+            let text = String(localized: "+\(count) steps", comment: "plural; steps a shortcut leaves out") as NSString
             let font = UIFont.systemFont(ofSize: 22, weight: .semibold)
             let size = text.size(withAttributes: [.font: font])
             let pill = CGSize(width: size.width + 18, height: size.height + 6)

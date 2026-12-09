@@ -108,7 +108,7 @@ struct WordDetail: View {
         .navigationTitle(text)
         .task {
             do { result = try await APIClient.fromSettings().word(text, lang: lang) }
-            catch { self.error = "No etymology found for \(text)." }
+            catch { self.error = String(localized: "No etymology found for \(text).") }
         }
     }
 }
@@ -137,8 +137,10 @@ struct SettingsView: View {
                     } header: {
                         Text("Dictionary")
                     } footer: {
-                        Text("Words are looked up on this phone, with no server and no connection "
-                             + "needed. Talk transcribes speech on the phone too.")
+                        Text("""
+                            Words are looked up on this phone, with no server and no connection \
+                            needed. Talk transcribes speech on the phone too.
+                            """)
                     }
                 } else {
                 Section {
@@ -148,8 +150,10 @@ struct SettingsView: View {
                 } header: {
                     Text("Backend")
                 } footer: {
-                    Text("The simulator can use localhost. On a phone, use your Mac's address, "
-                         + "e.g. http://192.168.1.20:8000, and start the server with --host 0.0.0.0.")
+                    Text("""
+                        The simulator can use localhost. On a phone, use your Mac's address, \
+                        e.g. http://192.168.1.20:8000, and start the server with --host 0.0.0.0.
+                        """)
                 }
                 }
                 Section {
@@ -166,11 +170,13 @@ struct SettingsView: View {
                 } header: {
                     Text("Words")
                 } footer: {
-                    Text("How many words a scene can discover at once. Words still in view keep "
-                         + "their place; new ones (largest first) take the place of words that have "
-                         + "left the frame. More words find more connections, but the network gets "
-                         + "busier and slower to update: above about 100, the network and Explore "
-                         + "get crowded.")
+                    Text("""
+                        How many words a scene can discover at once. Words still in view keep \
+                        their place; new ones (largest first) take the place of words that have \
+                        left the frame. More words find more connections, but the network gets \
+                        busier and slower to update: above about 100, the network and Explore \
+                        get crowded.
+                        """)
                 }
                 if LanguagePacks.isEnabled {
                 Section {
@@ -190,21 +196,25 @@ struct SettingsView: View {
                 } header: {
                     Text("Trees")
                 } footer: {
-                    Text("Words and their roots are always drawn; this sets how many of the steps "
-                         + "between them are shown in Explore, Talk and AR. Fewer keeps the network "
-                         + "readable: a line then jumps from the last step shown straight to the root, "
-                         + "thin, with the number of steps it skips. Also in the menu over those views.")
+                    Text("""
+                        Words and their roots are always drawn; this sets how many of the steps \
+                        between them are shown in Explore, Talk and AR. Fewer keeps the network \
+                        readable: a line then jumps from the last step shown straight to the root, \
+                        thin, with the number of steps it skips. Also in the menu over those views.
+                        """)
                 }
                 Section {
                     SearchDepthStepper()
                 } header: {
                     Text("Search")
                 } footer: {
-                    Text("How far back each word's ancestry is searched for shared roots. Each link "
-                         + "costs about 1 (a jump to a reconstructed root costs 6). Automatic searches "
-                         + "to \(SearchDepth.defaultValue.formatted()) and goes deeper only for words "
-                         + "left unconnected, up to \(SearchDepth.range.upperBound.formatted()). By hand, "
-                         + "deeper finds older, more distant connections but can be noisier and slower.")
+                    Text("""
+                        How far back each word's ancestry is searched for shared roots. Each link \
+                        costs about 1 (a jump to a reconstructed root costs 6). Automatic searches \
+                        to \(SearchDepth.defaultValue.formatted()) and goes deeper only for words \
+                        left unconnected, up to \(SearchDepth.range.upperBound.formatted()). By hand, \
+                        deeper finds older, more distant connections but can be noisier and slower.
+                        """)
                 }
                 Section {
                     LabeledContent("Version", value: Self.version)
@@ -267,7 +277,10 @@ struct SearchDepthStepper: View {
                 Toggle("Auto", isOn: $auto)
                     .toggleStyle(.button).controlSize(.small)
                     .accessibilityIdentifier("searchDepthAuto")
-                stepper { Text(auto ? "Depth" : "Depth \(depth.formatted())").monospacedDigit() }
+                stepper {
+                    Text(auto ? String(localized: "Depth", comment: "Search depth stepper, automatic")
+                              : String(localized: "Depth \(depth.formatted())")).monospacedDigit()
+                }
             }
         } else {
             Toggle("Automatic depth", isOn: $auto)
@@ -318,8 +331,10 @@ private struct SavedSettingsSection: View {
         } header: {
             Text("My network")
         } footer: {
-            Text("Saved scenes stay on this phone. Lookups (each word's lineage, Expand in "
-                 + "Explore) are kept too, so saved scenes can be explored without the server.")
+            Text("""
+                Saved scenes stay on this phone. Lookups (each word's lineage, Expand in \
+                Explore) are kept too, so saved scenes can be explored without the server.
+                """)
         }
     }
 }

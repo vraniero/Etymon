@@ -19,9 +19,9 @@ final class OnDeviceSpeech: @unchecked Sendable {
         case noLanguage, noFormat, noMicrophone
         var errorDescription: String? {
             switch self {
-            case .noLanguage: return "This phone can't transcribe any of Etymon's languages."
-            case .noFormat: return "Speech recognition isn't available."
-            case .noMicrophone: return "No microphone available."
+            case .noLanguage: return String(localized: "This phone can't transcribe any of Etymon's languages.")
+            case .noFormat: return String(localized: "Speech recognition isn't available.")
+            case .noMicrophone: return String(localized: "No microphone available.")
             }
         }
     }

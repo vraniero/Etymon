@@ -72,7 +72,8 @@ struct SaveSceneView: View {
                             } else if let place {
                                 Text(place.name ?? Self.coordinates(place.coordinate))
                             } else {
-                                Text(locator.isDenied ? "Location is off for Etymon" : "Unknown")
+                                (locator.isDenied ? Text("Location is off for Etymon")
+                                    : Text("Unknown", comment: "Save scene: place not found"))
                                     .foregroundStyle(.secondary)
                             }
                         }
@@ -84,8 +85,10 @@ struct SaveSceneView: View {
                     Text(draft.response.words.map(\.text).joined(separator: " · "))
                         .font(.callout)
                 } header: {
-                    Text("\(draft.response.words.count) words · \(draft.response.connections.count) shared roots · "
-                         + "\(draft.response.semanticLinks.count) same meaning")
+                    Text("""
+                        \(draft.response.words.count) words · \(draft.response.connections.count) shared roots · \
+                        \(draft.response.semanticLinks.count) same meaning
+                        """, comment: "plural")
                 }
             }
             .navigationTitle("Save scene")
@@ -173,7 +176,15 @@ struct LibraryView: View {
     @State private var opened: SavedScene?
     @State private var exploreGraph: ExploreGraph?
 
-    enum Mode: String, CaseIterable { case list = "List", map = "Map" }
+    enum Mode: String, CaseIterable {
+        case list = "List", map = "Map"
+        var title: String {
+            switch self {
+            case .list: return String(localized: "List", comment: "Library: show saved scenes as a list")
+            case .map: return String(localized: "Map", comment: "Library: show saved scenes on a map")
+            }
+        }
+    }
 
     private var shown: [SavedScene] {
         let q = search.trimmingCharacters(in: .whitespaces).lowercased()
@@ -189,7 +200,7 @@ struct LibraryView: View {
             VStack(spacing: 0) {
                 if !scenes.isEmpty {
                     Picker("Show", selection: $mode) {
-                        ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                        ForEach(Mode.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .padding(.horizontal).padding(.bottom, 6)
@@ -197,8 +208,10 @@ struct LibraryView: View {
                 if scenes.isEmpty {
                     ContentUnavailableView(
                         "No saved scenes", systemImage: "books.vertical",
-                        description: Text("Tap Save under a scene to keep its words, its network, "
-                                          + "what it was on, and where and when you found it."))
+                        description: Text("""
+                            Tap Save under a scene to keep its words, its network, \
+                            what it was on, and where and when you found it.
+                            """))
                 } else if mode == .list {
                     list
                 } else {
@@ -237,8 +250,10 @@ struct LibraryView: View {
                 }
             } footer: {
                 let words = Set(shown.flatMap { $0.words.map { $0.lowercased() } }).count
-                Text("\(shown.count) scenes · \(words) different words. Explore all joins them "
-                     + "into one network, also offline.")
+                Text("""
+                    \(shown.count) scenes · \(words) different words. Explore all joins them \
+                    into one network, also offline.
+                    """, comment: "plural")
             }
         }
         .listStyle(.insetGrouped)
@@ -260,7 +275,7 @@ struct LibraryView: View {
         }
         .overlay(alignment: .bottom) {
             if located.count < shown.count {
-                Text("\(shown.count - located.count) scenes saved without a place")
+                Text("\(shown.count - located.count) scenes saved without a place", comment: "plural")
                     .font(.caption).padding(8)
                     .background(.thinMaterial, in: Capsule()).padding()
             }
@@ -346,6 +361,19 @@ struct SceneThumbnail: View {
         case "Talk", "Listen": return "bubble.left.and.text.bubble.right"
         case "Type": return "character.cursor.ibeam"
         default: return "text.viewfinder"
+        }
+    }
+
+    /// The mode a scene was saved from (stored as the mode's English rawValue), for display.
+    static func sourceName(_ source: String) -> String {
+        switch source {
+        case "Camera": return String(localized: "Camera", comment: "Mode a scene was saved from: live camera")
+        case "AR": return String(localized: "AR", comment: "Mode a scene was saved from: augmented reality")
+        case "Photo": return String(localized: "Photo", comment: "Mode a scene was saved from: a picked photo")
+        case "Type": return String(localized: "Type", comment: "Mode a scene was saved from: typed or pasted words")
+        case "Talk": return String(localized: "Talk", comment: "Mode a scene was saved from: a conversation")
+        case "Listen": return String(localized: "Listen", comment: "Mode a scene was saved from: listening (older name of Talk)")
+        default: return source
         }
     }
 }
@@ -459,13 +487,15 @@ struct SavedSceneView: View {
                     .frame(height: 160)
                     .listRowInsets(EdgeInsets())
                 } else {
-                    LabeledContent("Where", value: "Not saved")
+                    LabeledContent("Where", value: String(localized: "Not saved", comment: "Saved scene: no place was saved"))
                 }
-                LabeledContent("From", value: scene.source)
+                LabeledContent("From", value: SceneThumbnail.sourceName(scene.source))
                 if let lang = scene.language { LabeledContent("Language", value: lang) }
             }
-            Section("\(response.words.count) words · \(response.connections.count) shared roots · "
-                    + "\(response.semanticLinks.count) same meaning") {
+            Section("""
+                \(response.words.count) words · \(response.connections.count) shared roots · \
+                \(response.semanticLinks.count) same meaning
+                """) {
                 ForEach(Array(response.words.enumerated()), id: \.offset) { i, word in
                     Button {
                         selection = ContentView.Selection.of(.word(i), in: response)

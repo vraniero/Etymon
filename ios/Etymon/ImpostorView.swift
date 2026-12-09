@@ -33,7 +33,9 @@ struct ImpostorView: View {
     private var wentWell: Bool {
         phase == .done && (daily ? record.score >= 3 : count > 1 || right * 2 >= rounds)
     }
-    private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1 ? "You" : "Player 1") }
+    private var players: [String] { PlayerNames.resolved(names, count: count, first: count == 1
+        ? String(localized: "You", comment: "Name of the player on this phone")
+        : String(localized: "Player \(1)", comment: "Default name of player number n")) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -55,14 +57,14 @@ struct ImpostorView: View {
 
     private var header: some View {
         HStack {
-            if daily { ScorePill(label: "Daily", value: "#\(record.day)", color: IconPalette.gold) }
-            ScorePill(label: "Round", value: "\(min(round, rounds))/\(rounds)", color: .white)
+            if daily { ScorePill(label: String(localized: "Daily", comment: "Score pill: the daily puzzle's number"), value: "#\(record.day)", color: IconPalette.gold) }
+            ScorePill(label: String(localized: "Round", comment: "Score pill: round n of m"), value: "\(min(round, rounds))/\(rounds)", color: .white)
             Spacer()
             if daily {
-                ScorePill(label: "Right", value: "\(record.score)", color: Game.impostor.color)
+                ScorePill(label: String(localized: "Right", comment: "Score pill: right answers so far"), value: "\(record.score)", color: Game.impostor.color)
             } else if count == 1 {
-                if streaks.first ?? 0 > 1 { ScorePill(label: "Streak", value: "\(streaks[0])", color: IconPalette.gold) }
-                ScorePill(label: "Score", value: "\(scores.first ?? 0)", color: Game.impostor.color)
+                if streaks.first ?? 0 > 1 { ScorePill(label: String(localized: "Streak", comment: "Score pill: right answers in a row"), value: "\(streaks[0])", color: IconPalette.gold) }
+                ScorePill(label: String(localized: "Score", comment: "Score pill: points so far"), value: "\(scores.first ?? 0)", color: Game.impostor.color)
             } else {
                 HStack(spacing: 6) {
                     ForEach(0..<count, id: \.self) { p in
@@ -82,7 +84,7 @@ struct ImpostorView: View {
                 Text("Spot the impostor").font(.system(.title2, design: .serif))
                 Text("Four words: three share an ancestor, one only looks like them — or means the same as one. Tap the one that doesn't belong.")
                 PlayersSetup(count: $count, names: $names,
-                             how: "Each picks in secret on the same four words, passing the phone; then the answer.")
+                             how: String(localized: "Each picks in secret on the same four words, passing the phone; then the answer."))
                 if let error { Text(error).foregroundStyle(IconPalette.coral) }
                 Button {
                     start()
@@ -125,7 +127,8 @@ struct ImpostorView: View {
             if p == nil {
                 reveal(z).transition(.opacity.combined(with: .move(edge: .bottom)))
                 if let card = familyCard(z) { ShareCardButton(card: card, label: "Share this family") }
-                Button(round >= rounds ? "See scores" : "Next") { advance() }
+                Button(round >= rounds ? String(localized: "See scores")
+                       : String(localized: "Next", comment: "Button: go to the next round")) { advance() }
                     .buttonStyle(.borderedProminent).tint(Game.impostor.color)
                     .disabled(round < rounds && next == nil && error == nil)
                     .accessibilityIdentifier("impostorNext")
@@ -135,15 +138,18 @@ struct ImpostorView: View {
 
     private func prompt(_ z: ImpostorPuzzle, picking p: Int?) -> String {
         if let p {
-            return count == 1 ? "Three share an ancestor. Which one doesn't?"
-                : "\(players[p]): which one doesn't belong?"
+            return count == 1 ? String(localized: "Three share an ancestor. Which one doesn't?")
+                : String(localized: "\(players[p]): which one doesn't belong?", comment: "Impostor: a player's name")
         }
         let odd = z.words[z.impostor].text
         if count == 1 {
-            return picks.first == z.impostor ? "Right! “\(odd)” is the impostor." : "Not quite — it was “\(odd)”."
+            return picks.first == z.impostor ? String(localized: "Right! “\(odd)” is the impostor.")
+                : String(localized: "Not quite — it was “\(odd)”.")
         }
         let right = (0..<count).filter { picks[$0] == z.impostor }.map { players[$0] }
-        return "It was “\(odd)”. " + (right.isEmpty ? "Nobody got it!" : "Right: " + right.joined(separator: ", "))
+        let list = right.joined(separator: ", ")
+        return right.isEmpty ? String(localized: "It was “\(odd)”. Nobody got it!")
+            : String(localized: "It was “\(odd)”. Right: \(list)", comment: "Impostor: the odd word, then the names of who got it right")
     }
 
     private func tile(_ word: GameWord, _ i: Int, _ z: ImpostorPuzzle, revealed: Bool) -> some View {
@@ -153,7 +159,9 @@ struct ImpostorView: View {
         return VStack(spacing: 4) {
             Text(word.text).font(.system(size: 24, design: .serif)).foregroundStyle(.white)
                 .minimumScaleFactor(0.4).lineLimit(1).padding(.horizontal, 8)
-            Text(revealed ? (odd ? "impostor" : "family") : word.language)
+            Text(revealed ? (odd ? String(localized: "impostor", comment: "Impostor: label under the odd word")
+                                 : String(localized: "family", comment: "Impostor: label under a word of the family"))
+                 : word.language)
                 .font(.caption).foregroundStyle(color.opacity(0.9))
             if !pickers.isEmpty {
                 HStack(spacing: 3) {
@@ -161,7 +169,7 @@ struct ImpostorView: View {
                         Circle().fill(PlayerColors.color(p)).frame(width: 9)
                     }
                 }
-                .accessibilityLabel("Picked by " + pickers.map { players[$0] }.joined(separator: ", "))
+                .accessibilityLabel(String(localized: "Picked by \(pickers.map { players[$0] }.joined(separator: ", "))"))
             }
         }
         .frame(maxWidth: .infinity, minHeight: 86)
@@ -182,8 +190,8 @@ struct ImpostorView: View {
                 }
             }
             VStack(alignment: .leading, spacing: 6) {
-                Text(z.why == "means" ? "The impostor means the same, but comes from elsewhere"
-                     : "The impostor only looks alike")
+                Text(z.why == "means" ? String(localized: "The impostor means the same, but comes from elsewhere")
+                     : String(localized: "The impostor only looks alike"))
                     .font(.caption.weight(.semibold)).foregroundStyle(IconPalette.coral)
                 PathLine(path: z.paths[z.impostor], node: z.node)
             }
@@ -246,7 +254,7 @@ struct ImpostorView: View {
                 Label("\(streak)-day streak", systemImage: "flame.fill").foregroundStyle(IconPalette.gold)
             }
             let card = DailyShareCard(day: record.day, lang: record.lang, results: record.results, streak: streak)
-            ShareCardButton(card: card, message: card.message, title: "Etymon Daily #\(record.day)",
+            ShareCardButton(card: card, message: card.message, title: String(localized: "Etymon Daily #\(record.day)"),
                             label: "Share result", identifier: "dailyShare")
                 .font(.headline).frame(maxWidth: .infinity)
                 .buttonStyle(.borderedProminent).controlSize(.large)
@@ -355,7 +363,7 @@ struct ImpostorView: View {
         do {
             puzzle = daily ? try await dailyPuzzle(round: round) : try await api.impostor(lang: GameLanguage.current)
         } catch {
-            self.error = "Couldn't make a puzzle: \(error.localizedDescription)"
+            self.error = String(localized: "Couldn't make a puzzle: \(error.localizedDescription)")
         }
     }
 }

@@ -53,15 +53,21 @@ struct TalkDock: View {
     private var message: String {
         switch session.phase {
         case .off:
-            return session.isEmpty ? "Tap to listen" : "Paused — tap to listen again"
+            return session.isEmpty
+                ? String(localized: "Tap to listen", comment: "Talk status: the microphone is off")
+                : String(localized: "Paused — tap to listen again")
         case .connecting:
-            return "Connecting… the first time takes up to a minute"
+            return String(localized: "Connecting… the first time takes up to a minute")
         case .listening:
-            return ["Listening", language].compactMap { $0 }.joined(separator: " · ")
+            if let language {
+                return String(localized: "Listening · \(language)",
+                              comment: "Talk status: listening, then the language heard")
+            }
+            return String(localized: "Listening", comment: "Talk status: the microphone is on")
         case .hearing:
-            return "Hearing someone…"
+            return String(localized: "Hearing someone…")
         case .understanding:
-            return "Working out who said what…"
+            return String(localized: "Working out who said what…")
         }
     }
 
@@ -112,7 +118,7 @@ struct MicButton: View {
             .frame(width: 64, height: 64)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(session.listening ? "Stop listening" : "Listen")
+        .accessibilityLabel(session.listening ? Text("Stop listening") : Text("Listen"))
         .accessibilityIdentifier("listen")
     }
 }
@@ -182,8 +188,8 @@ struct TalkCaption: View {
     }
 
     static func name(_ code: String) -> String {
-        if code == "sh" { return "Serbo-Croatian" }
-        return Locale.current.localizedString(forLanguageCode: code)?.capitalized ?? code
+        if code == "sh" { return String(localized: "Serbo-Croatian", comment: "Language name") }
+        return Locale(identifier: LanguageName.ui).localizedString(forLanguageCode: code)?.capitalized ?? code
     }
 
     static func marked(_ caption: TalkSession.Caption, color: Color) -> AttributedString {

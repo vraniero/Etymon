@@ -64,6 +64,9 @@ def main():
         upsert("appInfoLocalizations", "appInfo", "appInfos", info, have_i, locale,
                {"name": p["name"], "subtitle": p["subtitle"],
                 "privacyPolicyUrl": "https://vraniero.github.io/Etymon/site/privacy.html"})
+        # a new app info locale also creates the version's page for it: look again
+        have_v = {l["attributes"]["locale"]: l["id"] for l in
+                  call("GET", f"/v1/appStoreVersions/{version}/appStoreVersionLocalizations")["data"]}
         upsert("appStoreVersionLocalizations", "appStoreVersion", "appStoreVersions", version, have_v, locale,
                {"description": p["description"], "keywords": p["keywords"],
                 "promotionalText": p["promotionalText"], "whatsNew": p["whatsNew"],

@@ -59,6 +59,27 @@ final class HomeUITests: XCTestCase {
         XCTAssertFalse(app.keyboards.firstMatch.exists)
     }
 
+    /// A language that didn't download says so, with Try again; one on its way says how far,
+    /// and hints at the network when it doesn't move.
+    func testPackStatusBanner() {
+        for status in ["failed", "stalled"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-api", "http://localhost:8000", "-memoryStore", "-source", "type",
+                                   "-packStatus", status]
+            app.launch()
+            XCTAssertTrue(app.otherElements["packStatus"].waitForExistence(timeout: 5), status)
+            if status == "failed" {
+                XCTAssertTrue(app.buttons["retryPacks"].exists)
+                XCTAssertTrue(app.staticTexts["French and Italian didn't download"].exists)
+            } else {
+                let hint = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Not moving?'"))
+                XCTAssertTrue(hint.firstMatch.waitForExistence(timeout: 8), "the network hint")
+            }
+            attach(app, "pack status \(status)")
+            app.terminate()
+        }
+    }
+
     func testLanguagesInSettings() {
         let app = XCUIApplication()
         app.launchArguments = ["-api", "http://localhost:8000", "-memoryStore", "-packs"]

@@ -44,7 +44,13 @@ struct RootView: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
         }
-        .overlay(alignment: .top) { LanguageOfferBanner().padding(.top, 52) }  // under the bar
+        .overlay(alignment: .top) {  // under the bar
+            VStack(spacing: 8) {
+                LanguageOfferBanner()
+                PackStatusBanner()
+            }
+            .padding(.top, 52)
+        }
         .overlay {
             if LanguagePacks.shared.preparing { PreparingDictionary() }
         }
@@ -53,6 +59,9 @@ struct RootView: View {
             if LanguagePacks.isEnabled, !ProcessInfo.processInfo.arguments.contains("-memoryStore") {
                 await LanguagePacks.shared.start()
             }
+            #if DEBUG
+            if let status = LaunchOptions.value(after: "-packStatus") { LanguagePacks.shared.simulate(status) }
+            #endif
         }
         // the widget's roots of the day, once the dictionary is in (after the first
         // lookups have had the dictionary to themselves), and on coming back each day

@@ -51,6 +51,41 @@ final class LanguagePacks {
     /// Setting up: packs started, and the core isn't in yet (the first launch).
     var preparing: Bool { started && !ready }
 
+    /// When each download began: a download that hasn't moved after a while is probably
+    /// blocked (some Wi-Fi networks block Apple's download servers).
+    private(set) var downloadStarts: [String: Date] = [:]
+
+    /// Packs on their way, and packs that didn't arrive: for the status banner.
+    var downloading: [String] {
+        states.filter { if case .downloading = $0.value { true } else { false } }.keys.sorted()
+    }
+    var failed: [String] {
+        states.filter { if case .failed = $0.value { true } else { false } }.keys.sorted()
+    }
+    /// How far the downloads are, together.
+    var downloadProgress: Double {
+        let parts = downloading.compactMap { id -> Double? in
+            if case .downloading(let done) = states[id] { done } else { nil }
+        }
+        return parts.isEmpty ? 0 : parts.reduce(0, +) / Double(parts.count)
+    }
+
+    /// Try the packs that failed again.
+    func retryFailed() async {
+        let ids = failed
+        for id in ids { states[id] = .absent }
+        for id in ids { await install(id) }
+    }
+
+    /// What a pack holds, for people: "Italian", "rarer English words", "ancient roots".
+    static func title(of pack: String) -> String {
+        switch pack {
+        case core: return "ancient roots"
+        case rareEnglish: return "rarer English words"
+        default: return name(of: String(pack.dropFirst("graph-".count)))
+        }
+    }
+
     let store: GraphStore
     private(set) var started = false
     private static let declinedKey = "declinedLanguagePacks"
@@ -122,6 +157,7 @@ final class LanguagePacks {
         default: break
         }
         states[id] = .downloading(0)
+        downloadStarts[id] = .now
         let manager = AssetPackManager.shared
         let progress = Task { [weak self] in
             for await update in manager.statusUpdates(forAssetPackWithID: id) {
@@ -163,6 +199,26 @@ final class LanguagePacks {
             await install(id)
         }
     }
+
+    #if DEBUG
+    /// `-packStatus downloading|stalled|failed`: show the status banner (screenshots, checks).
+    func simulate(_ status: String) {
+        started = true
+        complete = false
+        states[Self.core] = .installed
+        switch status {
+        case "failed":
+            states["graph-it"] = .failed("The network connection was lost.")
+            states["graph-fr"] = .failed("The network connection was lost.")
+        default:
+            states["graph-it"] = .downloading(status == "stalled" ? 0 : 0.4)
+            states["graph-de"] = .downloading(status == "stalled" ? 0 : 0.2)
+            for id in ["graph-it", "graph-de"] {
+                downloadStarts[id] = status == "stalled" ? .now.addingTimeInterval(-60) : .now
+            }
+        }
+    }
+    #endif
 
     /// Newer versions of packs on the phone (a data update): rebuild with them.
     func applyUpdates() async {

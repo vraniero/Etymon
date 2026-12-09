@@ -149,3 +149,82 @@ struct LanguageOfferBanner: View {
         return "Download its words\(size) to find their roots."
     }
 }
+
+/// Languages on their way, or that didn't arrive: so a word that isn't found yet isn't a
+/// mystery. Downloading shows how far; a download that doesn't move suggests the network
+/// (some Wi-Fi networks block Apple's downloads); a failure offers to try again.
+struct PackStatusBanner: View {
+    @State private var packs = LanguagePacks.shared
+    @State private var dismissed = false
+
+    var body: some View {
+        if packs.ready, !dismissed, !packs.failed.isEmpty || !packs.downloading.isEmpty {
+            TimelineView(.periodic(from: .now, by: 5)) { timeline in
+                content(now: timeline.date)
+            }
+            .padding(12)
+            .background(Color(red: 0.05, green: 0.08, blue: 0.22), in: RoundedRectangle(cornerRadius: 16))
+            .nightCard(packs.failed.isEmpty ? IconPalette.sky : IconPalette.coral, tint: 0.14)
+            .shadow(color: .black.opacity(0.35), radius: 12, y: 4)
+            .environment(\.colorScheme, .dark)
+            .padding(.horizontal)
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("packStatus")
+        }
+    }
+
+    @ViewBuilder private func content(now: Date) -> some View {
+        let failed = packs.failed
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: failed.isEmpty ? "arrow.down.circle" : "exclamationmark.triangle")
+                .font(.title3)
+                .foregroundStyle(failed.isEmpty ? IconPalette.sky : IconPalette.coral)
+            VStack(alignment: .leading, spacing: 4) {
+                if failed.isEmpty {
+                    let names = list(packs.downloading)
+                    Text("Downloading \(names)… \(Int(packs.downloadProgress * 100))%")
+                        .font(.subheadline.weight(.semibold))
+                    ProgressView(value: packs.downloadProgress).tint(IconPalette.sky)
+                    Text(stalled(now) ? "Not moving? Some Wi-Fi networks block Apple's downloads: try mobile data."
+                                      : "Words in \(names) are found once it's in.")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("\(list(failed).capitalizedFirst) didn't download")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Words in \(failed.count == 1 ? "it" : "them") aren't found until \(failed.count == 1 ? "it does" : "they do"). Check the connection: some Wi-Fi networks block Apple's downloads, so mobile data may work.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Button("Try again") { Task { await packs.retryFailed() } }
+                        .buttonStyle(.borderedProminent).tint(IconPalette.sky)
+                        .foregroundStyle(IconPalette.navy).controlSize(.small)
+                        .accessibilityIdentifier("retryPacks")
+                }
+            }
+            Spacer(minLength: 0)
+            Button { withAnimation { dismissed = true } } label: {
+                Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Hide")
+        }
+    }
+
+    /// No download has moved for 20 seconds.
+    private func stalled(_ now: Date) -> Bool {
+        packs.downloading.allSatisfy { id in
+            guard let start = packs.downloadStarts[id] else { return false }
+            if case .downloading(let done) = packs.state(of: id), done > 0.01 { return false }
+            return now.timeIntervalSince(start) > 20
+        }
+    }
+
+    private func list(_ ids: [String]) -> String {
+        let names = ids.map(LanguagePacks.title(of:))
+        guard names.count > 1 else { return names.first ?? "" }
+        return names.dropLast().joined(separator: ", ") + " and " + names.last!
+    }
+}
+
+private extension String {
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+}

@@ -9591,31 +9591,31 @@
         }
       }
     },
-    "My network" : {
+    "My brain" : {
       "comment" : "Help: the list of saved scenes\nHome tile: the user's saved words",
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La mia rete"
+            "value" : "Il mio cervello"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mi red"
+            "value" : "Mi cerebro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mon réseau"
+            "value" : "Mon cerveau"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mein Netz"
+            "value" : "Mein Gehirn"
           }
         }
       }
@@ -16361,6 +16361,34 @@
         }
       }
     },
+    "Your brain" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo cervello"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu cerebro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre cerveau"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Gehirn"
+          }
+        }
+      }
+    },
     "Your guess" : {
       "comment" : "Map pin: the player's guess",
       "localizations" : {
@@ -16386,34 +16414,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein Tipp"
-          }
-        }
-      }
-    },
-    "Your saved network" : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La tua rete salvata"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu red guardada"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre réseau enregistré"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein gespeichertes Netz"
           }
         }
       }

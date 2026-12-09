@@ -134,7 +134,7 @@ struct ContentView: View {
                 }
                 }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("My network", systemImage: "books.vertical") { showLibrary = true }
+                    Button("My brain", systemImage: "brain") { showLibrary = true }
                         .accessibilityIdentifier("library")
                 }
                 ToolbarItem(placement: .topBarTrailing) {

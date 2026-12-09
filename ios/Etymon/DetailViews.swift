@@ -329,7 +329,7 @@ private struct SavedSettingsSection: View {
                     }
                 }
         } header: {
-            Text("My network")
+            Text("My brain")
         } footer: {
             Text("""
                 Saved scenes stay on this phone. Lookups (each word's lineage, Expand in \

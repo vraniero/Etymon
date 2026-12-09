@@ -12,7 +12,7 @@ The same names in the app (ios/Etymon/Localizable.xcstrings) and on the store pa
 | Type | Scrivi | Escribir | Écrire | Tippen |
 | Talk | Parla | Hablar | Parler | Sprechen |
 | Games | Giochi | Juegos | Jeux | Spiele |
-| My network | La mia rete | Mi red | Mon réseau | Mein Netz |
+| My brain | Il mio cervello | Mi cerebro | Mon cerveau | Mein Gehirn |
 | Today's puzzle | Il gioco di oggi | El reto de hoy | L'énigme du jour | Rätsel des Tages |
 | Root of the day | Radice del giorno | Raíz del día | Racine du jour | Wurzel des Tages |
 | Root Chain | Catena di radici | Cadena de raíces | Chaîne de racines | Wurzelkette |

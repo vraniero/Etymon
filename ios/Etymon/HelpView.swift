@@ -193,8 +193,8 @@ struct HelpView: View {
                                 (the app suggests a name from the picture) — and, if you allow it, \
                                 where you were. The date and time are added.
                                 """))
-                    HelpRow(symbol: "books.vertical",
-                            title: String(localized: "My network", comment: "Help: the list of saved scenes"),
+                    HelpRow(symbol: "brain",
+                            title: String(localized: "My brain", comment: "Help: the list of saved scenes"),
                             text: String(localized: """
                                 Everything you've saved, as a list or on a map. Open a scene to see \
                                 its picture with the network over it, as it was, and rename it or \
@@ -215,7 +215,7 @@ struct HelpView: View {
                                 before still work. Only new lookups need the server.
                                 """))
                 } header: {
-                    Text("Your saved network")
+                    Text("Your brain")
                 }
 
                 Section("Other controls") {

@@ -283,7 +283,7 @@ The same guide is in the app: tap **?** in the toolbar.
 ### Using the app
 
 **Home** — the app opens on a menu of every mode (AR or Camera, Photo, Type, Talk) and
-**My network**, over the icon's tree come alive: its branches grow, sway and carry light
+**My brain**, over the icon's tree come alive: its branches grow, sway and carry light
 out to their glowing dots (still with Reduce Motion). **?** and the gear are at the top.
 In a mode, the house button goes back home; if the scene isn't saved, it asks first.
 
@@ -350,7 +350,7 @@ video and opens the scene's network as a 3D space:
 The backend serves Expand with `GET /neighbors?id=<node>` (parents and up to 16
 children, modern and common words first); the monitor prints an `explore` line for each.
 
-**Your saved network — Save and My network.** Scenes can be kept on the phone and
+**Your saved network — Save and My brain.** Scenes can be kept on the phone and
 explored later, without the server:
 
 - **Save** (bookmark, in the status line once a network is shown) keeps the scene as it is
@@ -360,7 +360,7 @@ explored later, without the server:
   image classification: *sign*, *menu*, *book*…), and you can type your own and add a
   note. If you allow location, it also stores **where** you were (coordinates and a street and
   town); the date and time are always stored. **Remember where** turns location off.
-- **My network** (books, top left) lists the saved scenes, newest first, with a search
+- **My brain** (brain, top left) lists the saved scenes, newest first, with a search
   across words, objects, notes and places, and a **Map** of where each was found. Swipe to
   delete.
 - **Open a scene** to see its picture with the network drawn over it exactly as it was (or the graph, for typed
@@ -380,7 +380,7 @@ explored later, without the server:
 **Other controls:**
 
 - **Trash** (top left) — clear the scene and start fresh.
-- **Books** (top left) — My network, the saved scenes (see above).
+- **Brain** (top left) — My brain, the saved scenes (see above).
 - **Graph** (bottom right, camera and photo) — the same network as a diagram.
 - **Both · Roots · Meanings** — what the network shows: shared roots (etymological
   connections), same meanings (semantic connections), or both side by side. The switch
@@ -394,7 +394,7 @@ explored later, without the server:
   each of them: *football* to *foot* and to *ball*, *Handschuh* to *Hand* and *Schuh*.
 - **Gear** (top right) — Settings: **Maximum words** a scene can discover at once
   (5–200, default 20, in steps of 5 up to 50 and of 10 above; lowering it drops the
-  oldest words now), My network (remember where scenes are saved, offline lookups kept
+  oldest words now), My brain (remember where scenes are saved, offline lookups kept
   and clearing them, delete all saved scenes), search depth, and the backend address
   (simulator: `http://localhost:8000`; phone: `http://<Mac address>:8000`).
 - **?** — this guide.

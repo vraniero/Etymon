@@ -15,6 +15,8 @@ final class HomeUITests: XCTestCase {
             XCTAssertTrue(app.buttons["home-\(mode)"].waitForExistence(timeout: 5), mode)
         }
         XCTAssertTrue(app.buttons["homeLibrary"].exists)
+        let byline = NSPredicate(format: "label CONTAINS 'Raniero Virgilio'")
+        XCTAssertTrue(app.descendants(matching: .any).matching(byline).firstMatch.exists, "author on Home")
         attach(app, "home")
 
         // into Type: nothing typed yet, so Home goes straight back

@@ -33,6 +33,7 @@ struct HomeView: View {
 
     /// Where the tree's trunk crosses the title, as a fraction of the height (as on the icon).
     static let treeCenter: CGFloat = 0.40
+    static let author = "Raniero Virgilio"
 
     private var title: some View {
         VStack(spacing: 6) {
@@ -45,6 +46,13 @@ struct HomeView: View {
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.8))
                 .shadow(color: IconPalette.navy, radius: 4)
+            Text("by \(Self.author)")
+                .font(.system(.footnote, design: .serif).italic())
+                .foregroundStyle(.white.opacity(0.75))
+                .shadow(color: IconPalette.navy, radius: 3)
+                .shadow(color: IconPalette.navy, radius: 6)
+                .padding(.top, 4)
+                .accessibilityIdentifier("homeAuthor")
         }
         .opacity(appeared ? 1 : 0)
         .scaleEffect(appeared ? 1 : 0.94)

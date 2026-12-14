@@ -177,9 +177,10 @@ struct LibraryView: View {
     @State private var exploreGraph: ExploreGraph?
 
     enum Mode: String, CaseIterable {
-        case list = "List", map = "Map"
+        case list = "List", map = "Map", stats = "Scorecard"
         var title: String {
             switch self {
+            case .stats: return String(localized: "Scorecard", comment: "Library: show the Word Web in numbers")
             case .list: return String(localized: "List", comment: "Library: show saved scenes as a list")
             case .map: return String(localized: "Map", comment: "Library: show saved scenes on a map")
             }
@@ -212,10 +213,12 @@ struct LibraryView: View {
                             Tap Save under a scene to keep its words, its network, \
                             what it was on, and where and when you found it.
                             """))
-                } else if mode == .list {
-                    list
                 } else {
-                    map
+                    switch mode {
+                    case .list: list
+                    case .map: map
+                    case .stats: BrainScorecard(scenes: shown)
+                    }
                 }
             }
             .navigationTitle("Word Web")

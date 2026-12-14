@@ -349,6 +349,34 @@ final class EtymonUITests: XCTestCase {
         app.buttons["closeExplore"].tap()
     }
 
+    /// Word Web's scorecard: the saved words in numbers.
+    func testScorecard() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-source", "type", "-demo", "-memoryStore", "-saveLocation", "NO"]
+        launch(app)
+        let save = app.buttons["saveScene"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 30))
+        sleep(3)  // the network arrives
+        save.tap()
+        let confirm = app.buttons["confirmSave"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        sleep(2)
+
+        app.buttons["library"].tap()
+        XCTAssertTrue(app.buttons["savedScene"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Scorecard"].tap()
+        let hero = app.descendants(matching: .any)["scorecardHero"].firstMatch
+        XCTAssertTrue(hero.waitForExistence(timeout: 5))
+        XCTAssertFalse(hero.label.hasPrefix("YOUR WORD WEB HOLDS, 0"), hero.label)
+        shot("9-scorecard")
+        app.swipeUp()
+        shot("9-scorecard-records")
+        app.swipeUp()
+        shot("9-scorecard-habits")
+        XCTAssertTrue(app.buttons["shareScorecard"].waitForExistence(timeout: 5))
+    }
+
     /// Every test starts on the local backend, whatever an earlier test set in Settings.
     private func launch(_ app: XCUIApplication) {
         app.launchArguments += ["-api", "http://localhost:8000"]
